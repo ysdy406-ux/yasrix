@@ -1,9 +1,9 @@
 {
   "name": "yasir-games",
   "main": "worker.js",
-  "compatibility_date": "2026-12-19",
+  "compatibility_date": "2026-12-18",
   "assets": {
-    "directory": "./",
+    "directory": "./public",
     "binding": "ASSETS"
   }
 }
