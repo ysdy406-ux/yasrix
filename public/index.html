@@ -1,1 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>YASIR GAMES</title>
+<style>
+:root{--bg:#080d19;--nav:#111a32;--panel:#101a31;--panel2:#152344;--line:#26385e;--blue:#4e9dff;--cyan:#79d8ff;--white:#f4f7ff;--muted:#9aa9c5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0,#15264c 0,#080d19 48%);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:92px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{height:78px;background:linear-gradient(100deg,#101a36,#15264d 55%,#101a36);border-bottom:1px solid #31456e;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#357fe5,#132a59);border:1px solid #659cff;display:grid;place-items:center;font-weight:900;font-size:25px;box-shadow:0 0 24px #347bdb55}.brandname{font-size:19px;font-weight:900;letter-spacing:1.5px}.version{font-size:10px;color:#91a5ca;letter-spacing:2px;margin-top:4px}
+.top-actions{display:flex;gap:9px}.iconbtn{height:44px;min-width:44px;border:1px solid #30446c;border-radius:14px;background:#0e1933;color:#cde3ff;font-size:20px}
+.shell{max-width:1120px;margin:auto;padding:24px 18px}
+.hero{position:relative;overflow:hidden;border:1px solid #38578a;border-radius:30px;background:linear-gradient(125deg,#142b57,#0e1934 68%,#13254a);min-height:300px;padding:36px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 18px 55px #0007}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #5e91d344;border-radius:50%;width:430px;height:220px;transform:rotate(-13deg);left:-70px;bottom:-120px}
+.hero:after{width:500px;height:280px;left:-120px;bottom:-145px}
+.hero-copy{position:relative;z-index:1;max-width:560px}.eyebrow{color:#77baff;font-size:14px;font-weight:bold;margin-bottom:16px}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.35;margin:0 0 13px}.hero h1 span{color:#69baff}.hero p{color:#b4c2dc;line-height:1.9;margin:0 0 20px}.cta{background:linear-gradient(110deg,#2876df,#4aabff);border:0;color:white;border-radius:12px;padding:13px 22px;font-weight:bold;box-shadow:0 8px 25px #2876df44}
+.controller{position:relative;z-index:1;width:min(34%,310px);aspect-ratio:1.35;border:1px solid #6595d877;border-radius:30px;background:linear-gradient(145deg,#19376b,#0e1b3a);box-shadow:inset 0 0 30px #5b9cff22,0 20px 40px #0005;transform:rotate(-5deg);display:grid;place-items:center;color:#80bdff;font-size:85px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 2px 16px}.sectionhead h2{margin:0;font-size:23px}.sectionhead p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 25px}
+.cat{background:linear-gradient(145deg,#15264a,#0e172c);border:1px solid #2b426e;border-radius:17px;padding:17px 12px;text-align:center;color:#dceaff;transition:.2s}.cat .ico{font-size:26px;display:block;margin-bottom:9px;color:#78baff}.cat strong{font-size:15px}.cat.active{border-color:#64aaff;background:linear-gradient(145deg,#1c3d75,#13264c);box-shadow:0 0 22px #2876df22}
+.tools{display:flex;gap:10px;margin:16px 0}.tools input{flex:1;min-width:0}.field{width:100%;background:#0b1428;border:1px solid #293e66;color:white;padding:12px 14px;border-radius:12px;outline:none}.field:focus{border-color:#5da9ff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:linear-gradient(155deg,#14213d,#0e1729);border:1px solid #263b62;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#4c8bd5}.thumb{width:100%;height:170px;object-fit:cover;background:linear-gradient(140deg,#1b3768,#101a31);display:grid;place-items:center;color:#76baff;font-size:45px}.cardbody{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.card h3{margin:0;font-size:18px}.desc{font-size:13px;line-height:1.8;color:#aebbd3;min-height:24px}.meta{display:flex;justify-content:space-between;color:#91a7cb;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:5px}.linkbtn{display:inline-block;text-align:center;text-decoration:none;border-radius:10px;padding:10px 12px;background:#1b3158;border:1px solid #355889;color:#d9eaff;font-size:13px;flex:1}.linkbtn.primary{background:linear-gradient(110deg,#286fd0,#438fe9);border-color:transparent;color:white}
+.empty{padding:34px;text-align:center;color:#93a5c5;border:1px dashed #31466d;border-radius:16px;grid-column:1/-1}
+.bottom{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));z-index:7;background:#111b34ee;backdrop-filter:blur(14px);border:1px solid #3b527d;border-radius:22px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 12px 35px #0009}.bottom button{border:0;background:transparent;color:#9db2d3;padding:8px 3px;border-radius:15px;font-size:11px}.bottom button span{display:block;font-size:20px;margin-bottom:4px}.bottom button.active{background:linear-gradient(145deg,#234b8b,#172d59);color:#eaf4ff}
+.overlay{position:fixed;inset:0;background:#030712c9;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#111d37;border:1px solid #3a5687;border-radius:20px;padding:20px;box-shadow:0 25px 70px #000b}.modal h2{margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.group{display:flex;flex-direction:column;gap:6px}.group.full{grid-column:1/-1}.group label{font-size:12px;color:#a8bad8}.modal .field{margin:0}.rowbtn{display:flex;gap:8px;margin-top:15px}.status{color:#85d7ff;font-size:13px;line-height:1.7;margin-top:10px}.adminlist{margin-top:18px;display:grid;gap:8px}.adminrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#0c162b;border:1px solid #263b62;border-radius:11px;font-size:13px}.danger{background:#552b3a!important;border-color:#8c4a5e!important}
+footer{text-align:center;color:#65799c;font-size:12px;padding:32px 12px}
+@media(max-width:760px){.shell{padding:18px 13px}.hero{min-height:300px;padding:25px 22px}.controller{width:30%;font-size:55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:135px}}
+@media(max-width:480px){.top{height:68px;padding:0 13px}.brandname{font-size:16px}.logo{width:42px;height:42px}.hero{display:block;min-height:355px;padding:25px 20px}.controller{position:absolute;left:18px;bottom:18px;width:125px;opacity:.72;font-size:48px}.hero-copy{max-width:100%}.hero h1{font-size:34px}.hero p{max-width:250px;font-size:13px}.categories{gap:7px}.cat{padding:14px 5px}.cat strong{font-size:12px}.cat .ico{font-size:23px}.grid{gap:10px}.thumb{height:115px}.cardbody{padding:11px}.card h3{font-size:15px}.desc{font-size:12px}.formgrid{grid-template-columns:1fr}.group.full{grid-column:auto}.sectionhead h2{font-size:20px}}
 
+.detail-page{display:none;margin:24px 0}.detail-page.show{display:block}
+.detail-panel{background:linear-gradient(150deg,#14233f,#0d172b);border:1px solid #35517d;border-radius:20px;padding:20px}
+.detail-cover{width:100%;max-height:330px;object-fit:cover;border-radius:15px;background:#152747}
+.detail-title{font-size:clamp(23px,4vw,34px);margin:17px 0 8px}
+.detail-description{color:#c0cce0;line-height:2;white-space:pre-wrap}
+.detail-meta{display:flex;gap:14px;flex-wrap:wrap;color:#9fc3ee;border-block:1px solid #2c4267;padding:12px 0;margin:15px 0}
+.detail-actions{display:grid;gap:10px;margin-top:18px}
+.admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.admin-tab{border:1px solid #304a75;background:#101d36;color:#cfe3ff;border-radius:12px;padding:12px 5px}
+.admin-tab.active{background:#1c4075;border-color:#69b5ff;color:#fff}
+.admin-entry{border:1px solid #2b4268;border-radius:13px;padding:12px;margin:9px 0;background:#0e192d}
+.admin-entry-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-entry small{color:#9db4d5;display:block;margin-top:5px}
+.admin-help{font-size:12px;color:#9fb1ce;line-height:1.8;margin:8px 0 14px}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">Y</div><div><div class="brandname">YASIR GAMES</div><div class="version">YASIR TOOLS • V 1.0</div></div></div>
+ <div class="top-actions"><button class="iconbtn" id="searchFocus" aria-label="بحث">⌕</button><button class="iconbtn" id="adminOpen" aria-label="الإدارة">☰</button></div>
+</header>
+<main class="shell">
+ <section class="hero">
+  <div class="hero-copy"><div class="eyebrow">مكتبة ياسر الرقمية <span>●</span></div><h1>كل أدواتك.<br><span>بمكان واحد.</span></h1><p>كل ما تحتاجه من برامج وشروحات وبورتات، مرتب بمكان واحد.</p><button class="cta" id="browseBtn">استكشف الأقسام</button></div>
+  <div class="controller">✣</div>
+ </section>
+ <div class="sectionhead"><div><h2>تصفح المكتبة</h2><p>تصفح الأقسام</p></div></div>
+ <section class="categories">
+  <button class="cat active" data-kind="program"><span class="ico">▣</span><strong>البرامج</strong></button>
+  <button class="cat" data-kind="tutorial"><span class="ico">▤</span><strong>الشروحات</strong></button>
+  <button class="cat" data-kind="port"><span class="ico">▦</span><strong>البورتات</strong></button>
+ </section>
+ <div class="sectionhead"><div><h2 id="listTitle">أحدث البرامج</h2><p id="listSub">كل البرامج وروابطها بمكان واحد</p></div></div>
+ <div class="tools"><input class="field" id="search" placeholder="ابحث بالاسم..."></div>
+ <section id="cards" class="grid"><div class="empty">جاري تجهيز المكتبة...</div></section>
+<section class="detail-page" id="detailPage"><button class="linkbtn" id="backHome" style="margin-bottom:14px">← الرجوع للمكتبة</button><div id="detailContent"></div></section>
+</main>
+<footer>YASIR GAMES © 2026</footer>
+<nav class="bottom">
+ <button class="active" data-kind="program"><span>▣</span>البرامج</button>
+ <button data-kind="tutorial"><span>▤</span>الشروحات</button>
+ <button data-kind="port"><span>▦</span>البورتات</button>
+ <button id="bottomAdmin"><span>⚙</span>الإدارة</button>
+</nav>
+
+<div class="overlay" id="adminModal"><div class="modal">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2>لوحة إدارة YASIR GAMES</h2><button class="iconbtn" id="closeAdmin">×</button></div>
+ <div id="loginBox">
+  <p class="desc">دخول خاص بالأدمن لإضافة البرامج والشروحات والبورتات.</p>
+  <div class="formgrid"><div class="group full"><label>البريد الإلكتروني</label><input class="field" id="email" type="email" autocomplete="username"></div><div class="group full"><label>كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password"></div></div>
+  <div class="rowbtn"><button class="cta" id="loginBtn">تسجيل الدخول</button></div><div class="status" id="loginStatus"></div>
+ </div>
+
+ <div id="editorBox" style="display:none">
+  <p class="admin-help">اختار القسم اللي تريد تديره. كل قسم إله نشر وقائمة عناصر مستقلة. كل عنصر يظهر للزوار ببطاقة، وتفاصيله تفتح بصفحة خاصة.</p>
+  <div class="admin-tabs">
+   <button class="admin-tab active" data-admin-kind="program">▣ التطبيقات</button>
+   <button class="admin-tab" data-admin-kind="tutorial">▤ الشروحات</button>
+   <button class="admin-tab" data-admin-kind="port">▦ البورتات</button>
+  </div>
+  <h3 id="adminSectionTitle">إدارة التطبيقات</h3>
+  <div class="formgrid">
+   <div class="group full"><label>الاسم</label><input class="field" id="name" placeholder="اسم العنصر"></div>
+   <div class="group"><label>حجم الملف (للتطبيق أو البورت)</label><input class="field" id="size" placeholder="مثال: 1.2 GB"></div>
+   <div class="group"><label>رابط التحميل</label><input class="field" id="url" placeholder="https://..."></div>
+   <div class="group full"><label>رابط الصورة الرئيسية</label><input class="field" id="image" placeholder="رابط الصورة المباشر https://..."></div>
+   <div class="group full"><label>وصف العنصر</label><textarea class="field" id="description" rows="4" placeholder="اكتب شرحاً واضحاً عن العنصر..."></textarea></div>
+   <div class="group full"><label>رابط فيديو الشرح من قناتك (اختياري)</label><input class="field" id="video" placeholder="رابط فيديو يوتيوب https://..."></div>
+   <div class="group full"><label>صورة إضافية للشرح (اختياري)</label><input class="field" id="tutorialImage" placeholder="رابط صورة إضافية https://..."></div>
+  </div>
+  <div class="rowbtn"><button class="cta" id="publishBtn">نشر بهذا القسم</button><button class="iconbtn" id="logoutBtn">خروج</button></div>
+  <div class="status" id="publishStatus"></div>
+  <h3 style="margin-top:22px">العناصر المنشورة بهذا القسم</h3>
+  <div class="adminlist" id="adminList"></div>
+ </div>
+</div></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://kczovurqmffeuehnvjno.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_ft9-U5duY1NGAOhuy-58uA_Ztv5HX7J';
+const ADMIN_UID='602728ec-8522-47d2-906a-8bc9523ced15';
+const ready=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY&&!SUPABASE_ANON_KEY.includes('PUT_')&&ADMIN_UID&&!ADMIN_UID.includes('PUT_');
+const sb=ready?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id);
+const labels={program:'التطبيقات',tutorial:'الشروحات',port:'البورتات'};
+let active='program',adminKind='program',items=[],admin=false;
+const safe=u=>{try{let x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(id,t){$(id).textContent=t}
+function render(){
+ const q=$('search').value.trim().toLowerCase();
+ const list=items.filter(x=>x.kind===active&&(x.name+' '+(x.description||'')).toLowerCase().includes(q));
+ $('listTitle').textContent='أحدث '+labels[active];
+ $('listSub').textContent='تصفح '+labels[active]+' المتاحة';
+ $('cards').innerHTML=list.length?list.map(x=>{
+  const image=safe(x.image_url);
+  return `<article class="card">
+   ${image?`<img class="thumb" loading="lazy" src="${esc(image)}" alt="${esc(x.name)}">`:`<div class="thumb">✦</div>`}
+   <div class="cardbody"><h3>${esc(x.name)}</h3>
+   <div class="meta"><span>${labels[x.kind]||'عنصر'}</span><span>${esc(x.size_label||'')}</span></div>
+   <div class="desc">${esc((x.description||'').slice(0,115))}</div>
+   <div class="actions"><button class="linkbtn primary" data-open="${esc(x.id)}">عرض التفاصيل</button></div></div></article>`;
+ }).join(''):'<div class="empty">لا توجد عناصر بهذا القسم حالياً.</div>';
+ renderAdminList();
+}
+function renderAdminList(){
+ const list=items.filter(x=>x.kind===adminKind);
+ $('adminList').innerHTML=list.length?list.map(x=>`<div class="admin-entry"><div class="admin-entry-head"><strong>${esc(x.name)}</strong><button class="iconbtn danger" data-del="${esc(x.id)}" aria-label="حذف">×</button></div><small>${esc((x.description||'بدون وصف').slice(0,100))}</small></div>`).join(''):'<div class="empty">ماكو عناصر منشورة بهذا القسم.</div>';
+}
+function choose(k){
+ active=k;
+ document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===k));
+ $('home').style.display='block';$('detailPage').classList.remove('show');
+ render();
+}
+function showDetail(id){
+ const x=items.find(i=>String(i.id)===String(id));if(!x)return;
+ $('home').style.display='none';$('detailPage').classList.add('show');
+ const image=safe(x.image_url),extra=safe(x.tutorial_image_url),video=safe(x.video_url),link=safe(x.link_url);
+ $('detailContent').innerHTML=`<article class="detail-panel">
+  ${image?`<img class="detail-cover" src="${esc(image)}" alt="${esc(x.name)}">`:`<div class="thumb" style="border-radius:14px">✦</div>`}
+  <div class="eyebrow" style="margin-top:16px">${labels[x.kind]||'عنصر'}</div>
+  <h1 class="detail-title">${esc(x.name)}</h1>
+  <div class="detail-description">${esc(x.description||'لا يوجد وصف مضاف لهذا العنصر.')}</div>
+  <div class="detail-meta">${x.size_label?`<span>حجم الملف: ${esc(x.size_label)}</span>`:''}<span>القسم: ${labels[x.kind]||''}</span></div>
+  <div class="detail-actions">
+   ${video?`<a class="linkbtn" href="${esc(video)}" target="_blank" rel="noopener">▶ مشاهدة فيديو الشرح من قناة ياسر</a>`:''}
+   ${extra?`<a class="linkbtn" href="${esc(extra)}" target="_blank" rel="noopener">عرض الصورة الإضافية</a>`:''}
+   ${link?`<a class="linkbtn primary" href="${esc(link)}" target="_blank" rel="noopener">⬇ رابط التحميل</a>`:''}
+   ${!video&&!extra&&!link?'<div class="empty">لا توجد روابط إضافية لهذا العنصر حالياً.</div>':''}
+  </div>
+ </article>`;
+}
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.kind)));
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showDetail(b.dataset.open)});
+$('backHome').onclick=()=>{$('detailPage').classList.remove('show');$('home').style.display='block';render()};
+$('search').addEventListener('input',render);
+$('searchFocus').onclick=()=>$('search').focus();
+$('browseBtn').onclick=()=>$('cards').scrollIntoView({behavior:'smooth'});
+function openAdmin(){$('adminModal').classList.add('show')}
+$('adminOpen').onclick=openAdmin;$('bottomAdmin').onclick=openAdmin;$('closeAdmin').onclick=()=>$('adminModal').classList.remove('show');
+$('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))$('adminModal').classList.remove('show')});
+async function load(){
+ if(!ready){$('cards').innerHTML='<div class="empty">تعذر الاتصال بقاعدة البيانات.</div>';return}
+ const {data,error}=await sb.from('yasir_items').select('*').order('created_at',{ascending:false});
+ if(error){$('cards').innerHTML='<div class="empty">تعذر تحميل المحتوى. لم يتم تغيير قاعدة البيانات.</div>';return}
+ items=data||[];render();
+}
+async function check(){
+ if(!ready){$('loginBox').style.display='block';$('editorBox').style.display='none';return}
+ const {data:{session}}=await sb.auth.getSession();
+ admin=!!session&&session.user.id===ADMIN_UID;
+ $('loginBox').style.display=admin?'none':'block';$('editorBox').style.display=admin?'block':'none';
+ renderAdminList();
+}
+$('loginBtn').onclick=async()=>{
+ if(!ready){msg('loginStatus','تعذر الاتصال بالإعدادات الحالية.');return}
+ msg('loginStatus','جارٍ تسجيل الدخول...');
+ const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){msg('loginStatus','بيانات الدخول غير صحيحة أو الحساب غير مفعّل.');return}
+ await check();
+ if(!admin){await sb.auth.signOut();msg('loginStatus','هذا الحساب غير مصرح له كمدير.')}else msg('loginStatus','تم الدخول بنجاح.');
+};
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();admin=false;await check()};
+function selectAdminKind(k){
+ adminKind=k;
+ document.querySelectorAll('[data-admin-kind]').forEach(b=>b.classList.toggle('active',b.dataset.adminKind===k));
+ $('adminSectionTitle').textContent='إدارة '+labels[k];
+ $('publishBtn').textContent='نشر '+(k==='program'?'التطبيق':k==='tutorial'?'الشرح':'البورت');
+ renderAdminList();
+}
+document.querySelectorAll('[data-admin-kind]').forEach(b=>b.onclick=()=>selectAdminKind(b.dataset.adminKind));
+$('publishBtn').onclick=async()=>{
+ if(!admin)return;
+ const name=$('name').value.trim(),url=safe($('url').value);
+ if(!name){msg('publishStatus','اكتب الاسم أولاً.');return}
+ if($('url').value.trim()&&!url){msg('publishStatus','رابط التحميل غير صحيح.');return}
+ const payload={kind:adminKind,name,size_label:$('size').value.trim(),link_url:url||null,image_url:safe($('image').value)||null,tutorial_image_url:safe($('tutorialImage').value)||null,video_url:safe($('video').value)||null,description:$('description').value.trim()};
+ msg('publishStatus','جارٍ النشر...');
+ const {error}=await sb.from('yasir_items').insert(payload);
+ if(error){msg('publishStatus','تعذر النشر: '+error.message);return}
+ ['name','size','url','image','tutorialImage','video','description'].forEach(id=>$(id).value='');
+ msg('publishStatus','تم النشر بنجاح.');await load();
+};
+$('adminList').onclick=async e=>{
+ const b=e.target.closest('[data-del]');if(!b||!admin)return;
+ if(!confirm('تريد تحذف هذا العنصر؟'))return;
+ const {error}=await sb.from('yasir_items').delete().eq('id',b.dataset.del);
+ if(error){msg('publishStatus','تعذر الحذف.');return}
+ await load();
+};
+$('searchFocus').onclick=()=>$('search').focus();
+selectAdminKind('program');choose('program');load();check();
+</script>
+
+</body></html>
