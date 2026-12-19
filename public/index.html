@@ -85,11 +85,39 @@ body{background:radial-gradient(ellipse at 80% -10%,#1d3a70 0,transparent 38%),r
 @media(max-width:600px){.tools{flex-direction:column}.sort-select{max-width:none;flex:auto}.results-line{font-size:11px}.grid{gap:11px}.thumb{height:125px}.hero{min-height:315px}.sectionhead{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* V2.2 — game detail layout inspired by the supplied reference */
+.detail-page{max-width:900px;margin:24px auto 40px}
+.detail-panel{background:transparent;border:0;padding:0;overflow:hidden}
+.detail-cover{display:block;width:min(100%,560px);max-height:560px;aspect-ratio: .92;object-fit:cover;margin:0 auto;border:1px solid #38517d;border-radius:22px;box-shadow:0 15px 38px #0008}
+.detail-social-actions{width:min(100%,560px);margin:14px auto 28px;padding:10px;background:#101a31;border:1px solid #293e65;border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.detail-social-actions button{min-height:64px;border-radius:15px;border:1px solid #3a4e7d;color:#f2f5ff;background:#19294c;font-weight:700;font-size:13px}
+.detail-social-actions .rate{background:linear-gradient(145deg,#39276c,#241d49);border-color:#7054a9}
+.detail-social-actions .share{background:linear-gradient(145deg,#183e70,#152d52);border-color:#3f6eaa}
+.detail-social-actions .fav{background:linear-gradient(145deg,#45391f,#2e281b);border-color:#79653a}
+.detail-social-actions button.is-fav{color:#ffe39b;border-color:#d5ad55}
+.detail-kicker{color:#83b8ff;font-size:13px;letter-spacing:2px;font-weight:800;margin:0 0 8px;text-align:right}
+.detail-title{font-size:clamp(27px,5vw,42px);line-height:1.35;margin:8px 0 22px;text-align:right;overflow-wrap:anywhere}
+.detail-chips{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px}
+.detail-chip{padding:10px 14px;border-radius:14px;background:#111b34;border:1px solid #2d4168;color:#d6e4fb;font-size:13px}
+.detail-stats{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px}
+.detail-stat{padding:10px 14px;border-radius:13px;background:#101d36;border:1px solid #304a75;color:#e8f1ff;font-weight:700}
+.detail-stat b{color:#80d9ff;margin-inline-start:5px}
+.detail-info-grid{display:grid;grid-template-columns:1fr;gap:10px;padding:16px;background:#111b34;border:1px solid #2b3e65;border-radius:20px;margin:20px 0 26px}
+.detail-info{background:#14213c;border:1px solid #293d63;border-radius:15px;padding:17px 18px;min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.detail-info span{color:#93a6c5;font-size:13px}.detail-info strong{font-size:17px;color:#f1f5ff;overflow-wrap:anywhere}
+.detail-description-wrap{background:#111b34;border:1px solid #293e65;border-radius:18px;padding:18px;margin:18px 0}
+.detail-description-wrap h2{font-size:17px;margin:0 0 10px}.detail-description{font-size:15px}
+.detail-actions{display:grid;gap:10px;margin:20px 0}
+.detail-actions .linkbtn{padding:15px;font-size:15px}
+@media(min-width:650px){.detail-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-info{min-height:110px}}
+@media(max-width:480px){.detail-page{margin:15px auto 30px}.detail-cover{width:100%;max-height:480px;border-radius:18px}.detail-social-actions{gap:6px;padding:8px}.detail-social-actions button{font-size:12px;min-height:60px;padding:7px 3px}.detail-info-grid{padding:12px}.detail-info{padding:15px}.detail-info strong{font-size:16px}}
+
 </style>
 </head>
 <body>
 <header class="top">
- <div class="brand"><div class="logo">Y</div><div><div class="brandname">YASIR GAMES</div><div class="version">YASIR TOOLS • V 2.0</div></div></div>
+ <div class="brand"><div class="logo">Y</div><div><div class="brandname">YASIR GAMES</div><div class="version">YASIR TOOLS • V 2.1</div></div></div>
  <div class="top-actions"><button class="iconbtn" id="searchFocus" aria-label="بحث">⌕</button><button class="iconbtn" id="adminOpen" aria-label="الإدارة">☰</button></div>
 </header>
 <main class="shell">
@@ -121,7 +149,7 @@ body{background:radial-gradient(ellipse at 80% -10%,#1d3a70 0,transparent 38%),r
    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.5 1.2Z"/></svg>
   </a>
  </div>
- YASIR GAMES © 2026 • V2.0
+ YASIR GAMES © 2026 • V2.1
 </footer>
 <nav class="bottom">
  <button class="active" data-kind="program"><span>▣</span>البرامج</button>
@@ -150,11 +178,25 @@ body{background:radial-gradient(ellipse at 80% -10%,#1d3a70 0,transparent 38%),r
   <div class="formgrid">
    <div class="group full"><label id="nameLabel">اسم التطبيق</label><input class="field" id="name" placeholder="اكتب اسم التطبيق"></div>
    <div class="group" id="sizeGroup"><label id="sizeLabel">حجم التطبيق</label><input class="field" id="size" placeholder="مثال: 1.2 GB"></div>
+   <div class="group full" id="gameInfoGroup" style="display:none"><label>معلومات اللعبة (تظهر بصفحة التفاصيل)</label>
+    <div class="formgrid">
+     <div class="group"><label>الناشر</label><input class="field" id="publisher" placeholder="مثال: Rockstar Games"></div>
+     <div class="group"><label>المطور</label><input class="field" id="developer" placeholder="مثال: Rockstar Games"></div>
+     <div class="group"><label>المنصة</label><input class="field" id="platform" placeholder="مثال: PS4 ARABIC"></div>
+     <div class="group"><label>تاريخ الإصدار</label><input class="field" id="releaseYear" placeholder="مثال: 2023"></div>
+     <div class="group"><label>طور اللعب</label><input class="field" id="gameMode" placeholder="مثال: فردي / جماعي"></div>
+     <div class="group"><label>إصدار اللعبة</label><input class="field" id="gameVersion" placeholder="مثال: v1.00"></div>
+     <div class="group"><label>إصدار التحديث</label><input class="field" id="updateVersion" placeholder="مثال: v1.04"></div>
+     <div class="group"><label>الريجن</label><input class="field" id="region" placeholder="مثال: EUR"></div>
+     <div class="group"><label>رقم CUSA</label><input class="field" id="cusa" placeholder="مثال: CUSA36843"></div>
+    </div>
+    <small class="admin-help">هذه المعلومات اختيارية، وتظهر فقط إذا كتبتها. مخصصة لمعلومات الألعاب والبورتات.</small>
+   </div>
    <div class="group" id="urlGroup"><label id="urlLabel">رابط تحميل التطبيق</label><input class="field" id="url" type="url" placeholder="https://..."></div>
-   <div class="group full"><label id="imageLabel">صورة التطبيق الرئيسية (اختياري)</label><input class="field" id="image" type="url" placeholder="رابط صورة مباشر https://..."></div>
+   <div class="group full"><label id="imageLabel">صورة التطبيق الرئيسية (اختياري)</label><input class="field" id="image" type="url" placeholder="رابط صورة مباشر (اختياري)"><label for="imageFile">أو اختر صورة من جهازك لرفعها مباشرة</label><input class="field" id="imageFile" type="file" accept="image/*"><small class="admin-help">الحد الأقصى 8 ميغابايت. سيتم رفع الصورة تلقائياً عند النشر.</small></div>
    <div class="group full"><label id="descriptionLabel">وصف التطبيق</label><textarea class="field" id="description" rows="4" placeholder="اكتب وصفاً واضحاً عن التطبيق..."></textarea></div>
    <div class="group full" id="videoGroup" style="display:none"><label>رابط فيديو الشرح (اختياري)</label><input class="field" id="video" type="url" placeholder="رابط فيديو يوتيوب https://..."></div>
-   <div class="group full" id="tutorialImageGroup" style="display:none"><label>صورة إضافية للشرح (اختياري)</label><input class="field" id="tutorialImage" type="url" placeholder="رابط صورة إضافية https://..."></div>
+   <div class="group full" id="tutorialImageGroup" style="display:none"><label>رابط صورة إضافية (اختياري)</label><input class="field" id="tutorialImage" type="url" placeholder="رابط صورة إضافية (اختياري)"><label for="tutorialImageFile">أو اختر صورة إضافية من جهازك</label><input class="field" id="tutorialImageFile" type="file" accept="image/*"></div>
   </div>
   <div class="rowbtn"><button class="cta" id="publishBtn">نشر بهذا القسم</button><button class="admin-tab" id="cancelEdit" type="button" style="display:none">إلغاء التعديل</button><button class="iconbtn" id="logoutBtn">خروج</button></div>
   <div class="status" id="publishStatus"></div>
@@ -184,6 +226,19 @@ const $=id=>document.getElementById(id);
 const labels={program:'التطبيقات',tutorial:'الشروحات',port:'البورتات'};
 let active='program',adminKind='program',items=[],admin=false;
 const safe=u=>{try{let x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
+const IMAGE_BUCKET='yasir-images';
+async function uploadImage(file,folder){
+ if(!file)return null;
+ if(!file.type||!file.type.startsWith('image/'))throw new Error('الملف المختار ليس صورة.');
+ if(file.size>8*1024*1024)throw new Error('حجم الصورة أكبر من 8 ميغابايت.');
+ const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif' })[file.type];
+ if(!ext)throw new Error('صيغة الصورة غير مدعومة. استخدم JPG أو PNG أو WEBP أو GIF أو AVIF.');
+ const path=folder+'/'+crypto.randomUUID()+'.'+ext;
+ const {error}=await sb.storage.from(IMAGE_BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(error)throw new Error('فشل رفع الصورة: '+error.message+' — تأكد من إنشاء مخزن الصور وإعداد الصلاحيات.');
+ const {data}=sb.storage.from(IMAGE_BUCKET).getPublicUrl(path);
+ return data.publicUrl;
+}
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(id,t){$(id).textContent=t}
 function render(){
@@ -230,24 +285,51 @@ function choose(k){
  $('home').style.display='block';$('detailPage').classList.remove('show');
  render();
 }
+function readGameInfo(x){
+ const v=x.game_info;
+ if(!v)return {};
+ if(typeof v==='object')return v;
+ try{return JSON.parse(v)}catch{return {}}
+}
 function showDetail(id){
  const x=items.find(i=>String(i.id)===String(id));if(!x)return;
  $('home').style.display='none';$('detailPage').classList.add('show');
  const image=safe(x.image_url),extra=safe(x.tutorial_image_url),video=safe(x.video_url),link=safe(x.link_url);
+ const info=readGameInfo(x);
+ const fields=[['الناشر',info.publisher],['المطور',info.developer],['المنصة',info.platform],['تاريخ الإصدار',info.releaseYear],['طور اللعب',info.gameMode],['إصدار اللعبة',info.gameVersion],['إصدار التحديث',info.updateVersion],['الريجن',info.region],['حجم اللعبة',x.size_label],['رقم CUSA',info.cusa]].filter(v=>String(v[1]||'').trim());
+ const favKey='yasir_favorites_v1',ratingKey='yasir_ratings_v1';
+ let favorites=[];let ratings={};try{favorites=JSON.parse(localStorage.getItem(favKey)||'[]')}catch{};try{ratings=JSON.parse(localStorage.getItem(ratingKey)||'{}')}catch{};
+ const isFav=favorites.includes(String(x.id));
+ const rating=Number(ratings[String(x.id)]||0);
  $('detailContent').innerHTML=`<article class="detail-panel">
-  ${image?`<img class="detail-cover" src="${esc(image)}" alt="${esc(x.name)}">`:`<div class="thumb" style="border-radius:14px">✦</div>`}
-  <div class="eyebrow" style="margin-top:16px">${labels[x.kind]||'عنصر'}</div>
+  ${image?`<img class="detail-cover" src="${esc(image)}" alt="${esc(x.name)}">`:`<div class="thumb" style="width:min(100%,560px);height:300px;margin:auto;border-radius:18px">✦</div>`}
+  <div class="detail-social-actions">
+   <button class="rate" type="button" data-rate="${esc(x.id)}">★<br>تقييم اللعبة${rating?' · '+rating+'/5':''}</button>
+   <button class="share" type="button" data-share="${esc(x.id)}">↗<br>مشاركة اللعبة</button>
+   <button class="fav ${isFav?'is-fav':''}" type="button" data-fav="${esc(x.id)}">${isFav?'♥':'♡'}<br>${isFav?'في المفضلة':'إضافة إلى مفضلتي'}</button>
+  </div>
+  <div class="detail-kicker">${esc(labels[x.kind]||'YASIR GAMES')} · YASIR GAMES</div>
   <h1 class="detail-title">${esc(x.name)}</h1>
-  <div class="detail-description">${esc(x.description||'لا يوجد وصف مضاف لهذا العنصر.')}</div>
-  <div class="detail-meta">${x.size_label?`<span>حجم الملف: ${esc(x.size_label)}</span>`:''}<span>القسم: ${labels[x.kind]||''}</span></div>
+  <div class="detail-chips"><span class="detail-chip">${esc(info.gameMode||labels[x.kind]||'')}</span>${info.releaseYear?`<span class="detail-chip">${esc(info.releaseYear)}</span>`:''}${info.platform?`<span class="detail-chip">${esc(info.platform)}</span>`:''}</div>
+  <div class="detail-stats"><span class="detail-stat">👁 <b>${Number(x.views||0)}</b> مشاهدة</span><span class="detail-stat">⬇ <b>${Number(x.downloads||0)}</b> تحميل</span></div>
+  ${fields.length?`<section class="detail-info-grid">${fields.map(([label,value])=>`<div class="detail-info"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('')}</section>`:''}
+  ${x.description?`<section class="detail-description-wrap"><h2>التفاصيل</h2><div class="detail-description">${esc(x.description)}</div></section>`:''}
   <div class="detail-actions">
-   ${video?`<a class="linkbtn" href="${esc(video)}" target="_blank" rel="noopener">▶ مشاهدة فيديو الشرح من قناة ياسر</a>`:''}
+   ${video?`<a class="linkbtn" href="${esc(video)}" target="_blank" rel="noopener">▶ مشاهدة فيديو الشرح</a>`:''}
    ${extra?`<a class="linkbtn" href="${esc(extra)}" target="_blank" rel="noopener">عرض الصورة الإضافية</a>`:''}
    ${link?`<a class="linkbtn primary" href="${esc(link)}" target="_blank" rel="noopener">⬇ رابط التحميل</a>`:''}
    ${!video&&!extra&&!link?'<div class="empty">لا توجد روابط إضافية لهذا العنصر حالياً.</div>':''}
   </div>
  </article>`;
 }
+$('detailContent').addEventListener('click',async e=>{
+ const rate=e.target.closest('[data-rate]');
+ if(rate){const id=rate.dataset.rate;let value=prompt('قيّم اللعبة من 1 إلى 5 نجوم:');if(value===null)return;const n=Number(value);if(!Number.isInteger(n)||n<1||n>5){alert('اكتب رقماً من 1 إلى 5.');return}let r={};try{r=JSON.parse(localStorage.getItem('yasir_ratings_v1')||'{}')}catch{};r[id]=n;localStorage.setItem('yasir_ratings_v1',JSON.stringify(r));showDetail(id);return}
+ const fav=e.target.closest('[data-fav]');
+ if(fav){const id=fav.dataset.fav;let a=[];try{a=JSON.parse(localStorage.getItem('yasir_favorites_v1')||'[]')}catch{};a=a.includes(id)?a.filter(v=>v!==id):[...a,id];localStorage.setItem('yasir_favorites_v1',JSON.stringify(a));showDetail(id);return}
+ const share=e.target.closest('[data-share]');
+ if(share){const id=share.dataset.share,x=items.find(i=>String(i.id)===id);const url=location.href.split('#')[0]+'#item-'+encodeURIComponent(id);if(navigator.share){try{await navigator.share({title:x?.name||'YASIR GAMES',text:'شاهد هذا العنصر على YASIR GAMES',url})}catch{}}else if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(url);alert('تم نسخ رابط المشاركة.')}catch{alert('تعذر نسخ الرابط تلقائياً.')}}else alert('انسخ رابط الصفحة من المتصفح للمشاركة.');}
+});
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.kind)));
 $('cards').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showDetail(b.dataset.open)});
 $('backHome').onclick=()=>{$('detailPage').classList.remove('show');$('home').style.display='block';render()};
@@ -283,9 +365,9 @@ $('loginBtn').onclick=async()=>{
 };
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();admin=false;await check()};
 const editorFields={
- program:{note:'إدارة التطبيقات: أضف اسم التطبيق وحجمه ورابط تحميله وصورته ووصفه.',name:'اسم التطبيق',namePlaceholder:'مثال: اسم البرنامج',sizeLabel:'حجم التطبيق',sizePlaceholder:'مثال: 250 MB',urlLabel:'رابط تحميل التطبيق',descriptionLabel:'وصف التطبيق',descriptionPlaceholder:'اكتب وظيفة التطبيق وطريقة استخدامه...',showSize:true,showUrl:true,showVideo:false,showExtra:false},
- tutorial:{note:'إدارة الشروحات: أضف عنوان الشرح والوصف ورابط الفيديو والصورة الإضافية عند الحاجة.',name:'عنوان الشرح',namePlaceholder:'مثال: شرح تثبيت البرنامج',sizeLabel:'—',sizePlaceholder:'',urlLabel:'—',descriptionLabel:'تفاصيل الشرح',descriptionPlaceholder:'اكتب خطوات الشرح أو ملخصه هنا...',showSize:false,showUrl:false,showVideo:true,showExtra:true},
- port:{note:'إدارة البورتات: أضف اسم البورت وحجمه ورابط تحميله ومعلومات التوافق.',name:'اسم البورت',namePlaceholder:'مثال: اسم اللعبة أو البورت',sizeLabel:'حجم البورت',sizePlaceholder:'مثال: 4.5 GB',urlLabel:'رابط تحميل البورت',descriptionLabel:'تفاصيل البورت والتوافق',descriptionPlaceholder:'اكتب معلومات البورت والأجهزة أو الإصدارات المتوافقة...',showSize:true,showUrl:true,showVideo:false,showExtra:false}
+ program:{note:'إدارة التطبيقات: أضف اسم التطبيق وحجمه ورابط تحميله وصورته ووصفه.',name:'اسم التطبيق',namePlaceholder:'مثال: اسم البرنامج',sizeLabel:'حجم التطبيق',sizePlaceholder:'مثال: 250 MB',urlLabel:'رابط تحميل التطبيق',descriptionLabel:'وصف التطبيق',descriptionPlaceholder:'اكتب وظيفة التطبيق وطريقة استخدامه...',showSize:true,showUrl:true,showVideo:false,showExtra:false,showGameInfo:false},
+ tutorial:{note:'إدارة الشروحات: أضف عنوان الشرح والوصف ورابط الفيديو والصورة الإضافية عند الحاجة.',name:'عنوان الشرح',namePlaceholder:'مثال: شرح تثبيت البرنامج',sizeLabel:'—',sizePlaceholder:'',urlLabel:'—',descriptionLabel:'تفاصيل الشرح',descriptionPlaceholder:'اكتب خطوات الشرح أو ملخصه هنا...',showSize:false,showUrl:false,showVideo:true,showExtra:true,showGameInfo:false},
+ port:{note:'إدارة البورتات: أضف اسم البورت وحجمه ورابط تحميله ومعلومات التوافق.',name:'اسم البورت',namePlaceholder:'مثال: اسم اللعبة أو البورت',sizeLabel:'حجم البورت',sizePlaceholder:'مثال: 4.5 GB',urlLabel:'رابط تحميل البورت',descriptionLabel:'تفاصيل البورت والتوافق',descriptionPlaceholder:'اكتب معلومات البورت والأجهزة أو الإصدارات المتوافقة...',showSize:true,showUrl:true,showVideo:false,showExtra:false,showGameInfo:true}
 };
 function setFieldVisible(id,visible){$(id).style.display=visible?'flex':'none'}
 function updateEditorFields(){
@@ -295,7 +377,7 @@ function updateEditorFields(){
  $('sizeLabel').textContent=f.sizeLabel;$('size').placeholder=f.sizePlaceholder;
  $('urlLabel').textContent=f.urlLabel;$('descriptionLabel').textContent=f.descriptionLabel;$('description').placeholder=f.descriptionPlaceholder;
  setFieldVisible('sizeGroup',f.showSize);setFieldVisible('urlGroup',f.showUrl);
- setFieldVisible('videoGroup',f.showVideo);setFieldVisible('tutorialImageGroup',f.showExtra);
+ setFieldVisible('videoGroup',f.showVideo);setFieldVisible('tutorialImageGroup',f.showExtra);setFieldVisible('gameInfoGroup',f.showGameInfo);
  $('imageLabel').textContent=adminKind==='tutorial'?'صورة غلاف الشرح (اختياري)':adminKind==='port'?'صورة البورت الرئيسية (اختياري)':'صورة التطبيق الرئيسية (اختياري)';
  $('publishBtn').textContent=editingId?'حفظ التعديلات':'نشر '+(adminKind==='program'?'التطبيق':adminKind==='tutorial'?'الشرح':'البورت');
 }
@@ -311,7 +393,8 @@ document.querySelectorAll('[data-admin-kind]').forEach(b=>b.onclick=()=>selectAd
 let editingId=null;
 function resetEditor(){
  editingId=null;
- ['name','size','url','image','tutorialImage','video','description'].forEach(id=>$(id).value='');
+ ['name','size','url','image','tutorialImage','video','description','publisher','developer','platform','releaseYear','gameMode','gameVersion','updateVersion','region','cusa'].forEach(id=>$(id).value='');
+ ['imageFile','tutorialImageFile'].forEach(id=>$(id).value='');
  $('cancelEdit').style.display='none';updateEditorFields();
 }
 $('cancelEdit').onclick=()=>{resetEditor();msg('publishStatus','تم إلغاء التعديل.');};
@@ -332,22 +415,28 @@ $('publishBtn').onclick=async()=>{
  if(rawImage&&!image){msg('publishStatus','رابط الصورة الرئيسية غير صحيح.');return}
  if(rawExtra&&!extra){msg('publishStatus','رابط الصورة الإضافية غير صحيح.');return}
  if(hasDownload&&!url){msg('publishStatus','أضف رابط التحميل لهذا العنصر.');$('url').focus();return}
- const payload={
-  kind:adminKind,name,
-  size_label:adminKind==='tutorial'?null:$('size').value.trim()||null,
-  link_url:hasDownload?(url||null):null,
-  image_url:image||null,
-  tutorial_image_url:adminKind==='tutorial'?(extra||null):null,
-  video_url:adminKind==='tutorial'?(video||null):null,
-  description:$('description').value.trim()||null
- };
- msg('publishStatus',editingId?'جارٍ حفظ التعديلات...':'جارٍ النشر...');
+ msg('publishStatus',editingId?'جارٍ تجهيز التعديلات ورفع الصور...':'جارٍ تجهيز المنشور ورفع الصور...');
  $('publishBtn').disabled=true;
  try{
+  const uploadedImage=await uploadImage($('imageFile').files[0],adminKind);
+  const uploadedExtra=adminKind==='tutorial'?await uploadImage($('tutorialImageFile').files[0],'tutorial-extra'):null;
+  const finalImage=uploadedImage||image;
+  const finalExtra=uploadedExtra||extra;
+  const payload={
+   kind:adminKind,name,
+   size_label:adminKind==='tutorial'?null:$('size').value.trim()||null,
+   link_url:hasDownload?(url||null):null,
+   image_url:finalImage||null,
+   tutorial_image_url:adminKind==='tutorial'?(finalExtra||null):null,
+   video_url:adminKind==='tutorial'?(video||null):null,
+   description:$('description').value.trim()||null,
+   game_info:adminKind==='port'?{publisher:$('publisher').value.trim(),developer:$('developer').value.trim(),platform:$('platform').value.trim(),releaseYear:$('releaseYear').value.trim(),gameMode:$('gameMode').value.trim(),gameVersion:$('gameVersion').value.trim(),updateVersion:$('updateVersion').value.trim(),region:$('region').value.trim(),cusa:$('cusa').value.trim()}:{}
+  };
+  msg('publishStatus',editingId?'جارٍ حفظ التعديلات...':'جارٍ النشر...');
   const result=editingId?await sb.from('yasir_items').update(payload).eq('id',editingId):await sb.from('yasir_items').insert(payload);
   if(result.error){msg('publishStatus','تعذر الحفظ: '+result.error.message);return}
   const wasEditing=!!editingId;resetEditor();msg('publishStatus',wasEditing?'تم تحديث العنصر بنجاح.':'تم نشر العنصر بنجاح.');await load();
- }catch(err){msg('publishStatus','حدث خطأ غير متوقع. حاول مرة ثانية.');}
+ }catch(err){msg('publishStatus',err?.message||'حدث خطأ غير متوقع. حاول مرة ثانية.');}
  finally{$('publishBtn').disabled=false;}
 };
 $('adminList').onclick=async e=>{
@@ -355,7 +444,7 @@ $('adminList').onclick=async e=>{
  if(edit&&admin){
   const x=items.find(i=>String(i.id)===String(edit.dataset.edit));if(!x)return;
   editingId=x.id;adminKind=x.kind;selectAdminKind(x.kind);
-  $('name').value=x.name||'';$('size').value=x.size_label||'';$('url').value=x.link_url||'';$('image').value=x.image_url||'';$('tutorialImage').value=x.tutorial_image_url||'';$('video').value=x.video_url||'';$('description').value=x.description||'';
+  $('name').value=x.name||'';$('size').value=x.size_label||'';$('url').value=x.link_url||'';$('image').value=x.image_url||'';$('tutorialImage').value=x.tutorial_image_url||'';$('video').value=x.video_url||'';$('description').value=x.description||'';const gi=readGameInfo(x);$('publisher').value=gi.publisher||'';$('developer').value=gi.developer||'';$('platform').value=gi.platform||'';$('releaseYear').value=gi.releaseYear||'';$('gameMode').value=gi.gameMode||'';$('gameVersion').value=gi.gameVersion||'';$('updateVersion').value=gi.updateVersion||'';$('region').value=gi.region||'';$('cusa').value=gi.cusa||'';
   updateEditorFields();$('cancelEdit').style.display='inline-block';msg('publishStatus','أنت تعدّل الآن: '+x.name);$('name').focus();$('name').scrollIntoView({behavior:'smooth',block:'center'});return;
  }
  const b=e.target.closest('[data-del]');if(!b||!admin)return;
@@ -364,7 +453,7 @@ $('adminList').onclick=async e=>{
  if(error){msg('publishStatus','تعذر الحذف: '+error.message);return}
  msg('publishStatus','تم حذف العنصر.');await load();
 };
-selectAdminKind('program');choose('program');load();check();
+selectAdminKind('program');choose('program');load().then(()=>{if(location.hash.startsWith('#item-'))showDetail(decodeURIComponent(location.hash.slice(6)))});check();
 sb?.auth.onAuthStateChange(()=>{check()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('adminModal').classList.remove('show')});
 </script>
