@@ -241,7 +241,7 @@ revoke all on function public.yasir_submit_support(text,text,text,text,uuid) fro
 grant execute on function public.yasir_submit_support(text,text,text,text,uuid) to anon, authenticated;
 grant insert on public.yasir_support_messages to anon, authenticated;
 grant select, update, delete on public.yasir_support_messages to authenticated;</pre></details>
-  <details class="admin-help"><summary style="cursor:pointer;color:#80c5ff">إصلاح قاعدة البيانات للنشر + قسم سيف داتا (شغّله مرة واحدة)</summary><p>افتح Supabase ثم SQL Editor والصق الأوامر التالية وشغّلها مرة واحدة. هذا التعديل يضيف نوع save_data إلى الأنواع المسموح بها، ويجعل رابط التحميل اختيارياً فقط للعناصر التي لا تحتاجه. لا يحذف أي منشورات.</p><pre style="white-space:pre-wrap;direction:ltr;text-align:left;background:#091326;padding:10px;border-radius:10px;overflow:auto">alter table public.yasir_items
+  <details class="admin-help"><summary style="cursor:pointer;color:#80c5ff">توسيع أنواع قاعدة البيانات (اختياري)</summary><p>افتح Supabase ثم SQL Editor والصق الأوامر التالية وشغّلها مرة واحدة. هذا التعديل اختياري فقط إذا أردت تخزين save_data كنوع مستقل. النسخة الحالية تدعم قواعد البيانات القديمة أيضاً، لذلك لا تحتاج تشغيل هذا الأمر حتى تنشر السيف داتا.</p><pre style="white-space:pre-wrap;direction:ltr;text-align:left;background:#091326;padding:10px;border-radius:10px;overflow:auto">alter table public.yasir_items
   drop constraint if exists yasir_items_kind_check;
 
 alter table public.yasir_items
@@ -249,7 +249,7 @@ alter table public.yasir_items
   check (kind in ('program', 'tutorial', 'port', 'save_data'));
 
 alter table public.yasir_items
-  alter column link_url drop not null;</pre><p>بعد تشغيل الأوامر، حدّث الموقع وجرب نشر السيف داتا من جديد.</p></details>
+  alter column link_url drop not null;</pre><p>إذا لم تشغّل هذا الأمر، سيُحفظ السيف داتا بطريقة متوافقة مع القيد القديم ويظهر في قسمه الصحيح.</p></details>
   <div class="admin-tabs">
    <button class="admin-tab active" data-admin-kind="program">▣ التطبيقات</button>
    <button class="admin-tab" data-admin-kind="tutorial">▤ الشروحات</button>
@@ -336,6 +336,15 @@ const sb=ready?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const $=id=>document.getElementById(id);
 const labels={program:'التطبيقات',tutorial:'الشروحات',port:'البورتات',save_data:'سيف داتا'};
 let active='program',adminKind='program',items=[],admin=false;
+// توافق مع قواعد البيانات القديمة التي لا تسمح بقيمة save_data داخل kind.
+// نخزّن السيف داتا كـ port في العمود، ونميّزه داخل game_info ثم نعرضه كقسم مستقل.
+function normalizeItem(row){
+ if(!row)return row;
+ let info=row.game_info||{};
+ if(typeof info==='string'){try{info=JSON.parse(info)}catch{info={}}}
+ return {...row,kind:(row.kind==='port'&&info.entryType==='save_data')?'save_data':row.kind,game_info:info};
+}
+function storedKind(kind){return kind==='save_data'?'port':kind;}
 const safe=u=>{try{let x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
 const IMAGE_BUCKET='yasir-images';
 async function uploadImage(file,folder){
@@ -486,7 +495,7 @@ async function load(){
  if(!ready){$('cards').innerHTML='<div class="empty">تعذر الاتصال بقاعدة البيانات.</div>';return}
  const {data,error}=await sb.from('yasir_items').select('*').order('created_at',{ascending:false});
  if(error){$('cards').innerHTML='<div class="empty">تعذر تحميل المحتوى. لم يتم تغيير قاعدة البيانات.</div>';return}
- items=data||[];render();
+ items=(data||[]).map(normalizeItem);render();
 }
 async function check(){
  if(!ready){$('loginBox').style.display='block';$('editorBox').style.display='none';return}
@@ -567,14 +576,14 @@ $('publishBtn').onclick=async()=>{
   const finalImage=uploadedImage||image;
   const finalExtra=uploadedExtra||extra;
   const payload={
-   kind:adminKind,name,
+   kind:storedKind(adminKind),name,
    size_label:adminKind==='tutorial'?null:$('size').value.trim()||null,
    link_url:hasDownload?(url||null):(adminKind==='tutorial'?(video||null):null),
    image_url:finalImage||null,
    tutorial_image_url:adminKind==='tutorial'?(finalExtra||null):null,
    video_url:adminKind==='tutorial'?(video||null):null,
    description:$('description').value.trim()||null,
-   game_info:adminKind==='tutorial'?{tutorialDuration:$('tutorialDuration').value.trim()} : adminKind==='port'?{publisher:$('publisher').value.trim(),developer:$('developer').value.trim(),platform:$('platform').value.trim(),releaseYear:$('releaseYear').value.trim(),gameMode:$('gameMode').value.trim(),gameVersion:$('gameVersion').value.trim(),updateVersion:$('updateVersion').value.trim(),region:$('region').value.trim(),cusa:$('cusa').value.trim(),launcherUrl:launcher||''} : adminKind==='save_data'?{saveGame:$('saveGame').value.trim(),savePlatform:$('savePlatform').value.trim(),saveRegion:$('saveRegion').value.trim(),saveVersion:$('saveVersion').value.trim(),saveCompletion:$('saveCompletion').value.trim(),saveChapter:$('saveChapter').value.trim(),saveDifficulty:$('saveDifficulty').value.trim(),saveType:$('saveType').value.trim(),saveContents:$('saveContents').value.trim()}:{}
+   game_info:adminKind==='tutorial'?{tutorialDuration:$('tutorialDuration').value.trim()} : adminKind==='port'?{publisher:$('publisher').value.trim(),developer:$('developer').value.trim(),platform:$('platform').value.trim(),releaseYear:$('releaseYear').value.trim(),gameMode:$('gameMode').value.trim(),gameVersion:$('gameVersion').value.trim(),updateVersion:$('updateVersion').value.trim(),region:$('region').value.trim(),cusa:$('cusa').value.trim(),launcherUrl:launcher||''} : adminKind==='save_data'?{entryType:'save_data',saveGame:$('saveGame').value.trim(),savePlatform:$('savePlatform').value.trim(),saveRegion:$('saveRegion').value.trim(),saveVersion:$('saveVersion').value.trim(),saveCompletion:$('saveCompletion').value.trim(),saveChapter:$('saveChapter').value.trim(),saveDifficulty:$('saveDifficulty').value.trim(),saveType:$('saveType').value.trim(),saveContents:$('saveContents').value.trim()}:{}
   };
   msg('publishStatus',editingId?'جارٍ حفظ التعديلات...':'جارٍ النشر...');
   const result=editingId?await sb.from('yasir_items').update(payload).eq('id',editingId):await sb.from('yasir_items').insert(payload);
