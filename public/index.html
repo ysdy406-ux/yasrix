@@ -114,7 +114,7 @@ body{background:radial-gradient(ellipse at 80% -10%,#1d3a70 0,transparent 38%),r
 @media(max-width:480px){.detail-page{margin:15px auto 30px}.detail-cover{width:100%;max-height:480px;border-radius:18px}.detail-social-actions{gap:6px;padding:8px}.detail-social-actions button{font-size:12px;min-height:60px;padding:7px 3px}.detail-info-grid{padding:12px}.detail-info{padding:15px}.detail-info strong{font-size:16px}}
 
 
-.support-box{margin:30px 0}.support-card{background:linear-gradient(150deg,#14213d,#0d172b);border:1px solid #315080;border-radius:20px;padding:18px}.support-card h3{margin:4px 0 12px}.support-card .group{min-width:0}.support-card textarea{resize:vertical}.support-track{border-top:1px solid #2b4167;margin-top:20px;padding-top:16px}.support-track p{color:#9fb1ce;font-size:13px;line-height:1.8}.support-code{display:inline-block;direction:ltr;unicode-bidi:isolate;background:#0a1428;border:1px solid #385783;border-radius:8px;padding:4px 8px;margin:3px;font-weight:bold;user-select:all}
+.tutorial-video-wrap{margin:20px 0;padding:12px;background:#0c162a;border:1px solid #2d456e;border-radius:18px}.tutorial-video-wrap h2{font-size:18px;margin:0 0 12px}.tutorial-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.tutorial-video-frame iframe,.tutorial-video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}.tutorial-video-note{font-size:12px;color:#9fb1ce;margin-top:9px}.support-box{margin:30px 0}.support-card{background:linear-gradient(150deg,#14213d,#0d172b);border:1px solid #315080;border-radius:20px;padding:18px}.support-card h3{margin:4px 0 12px}.support-card .group{min-width:0}.support-card textarea{resize:vertical}.support-track{border-top:1px solid #2b4167;margin-top:20px;padding-top:16px}.support-track p{color:#9fb1ce;font-size:13px;line-height:1.8}.support-code{display:inline-block;direction:ltr;unicode-bidi:isolate;background:#0a1428;border:1px solid #385783;border-radius:8px;padding:4px 8px;margin:3px;font-weight:bold;user-select:all}
 .admin-tabs{grid-template-columns:repeat(5,1fr)}.support-inbox{display:none;margin-top:15px}.support-inbox.show{display:block}.support-ticket{background:#0c162b;border:1px solid #2b4268;border-radius:13px;padding:13px;margin:10px 0}.support-ticket p{white-space:pre-wrap;line-height:1.8;color:#c8d7ee}.support-ticket textarea{margin-top:8px}.support-ticket small{color:#9db4d5}.support-ticket-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 @media(max-width:480px){.support-card{padding:13px}.support-card .formgrid{grid-template-columns:1fr}}
 
@@ -262,7 +262,12 @@ grant select, update on public.yasir_support_messages to authenticated;</pre></d
    <div class="group" id="urlGroup"><label id="urlLabel">رابط تحميل التطبيق</label><input class="field" id="url" type="url" placeholder="https://..."></div>
    <div class="group full"><label id="imageLabel">صورة التطبيق الرئيسية (اختياري)</label><input class="field" id="image" type="url" placeholder="رابط صورة مباشر (اختياري)"><label for="imageFile">أو اختر صورة من جهازك لرفعها مباشرة</label><input class="field" id="imageFile" type="file" accept="image/*"><small class="admin-help">الحد الأقصى 8 ميغابايت. سيتم رفع الصورة تلقائياً عند النشر.</small></div>
    <div class="group full"><label id="descriptionLabel">وصف التطبيق</label><textarea class="field" id="description" rows="4" placeholder="اكتب وصفاً واضحاً عن التطبيق..."></textarea></div>
-   <div class="group full" id="videoGroup" style="display:none"><label>رابط فيديو الشرح (اختياري)</label><input class="field" id="video" type="url" placeholder="رابط فيديو يوتيوب https://..."></div>
+   <div class="group full" id="videoGroup" style="display:none">
+    <label for="video">رابط فيديو الشرح</label>
+    <input class="field" id="video" type="url" placeholder="الصق رابط YouTube أو Vimeo أو رابط MP4">
+    <small class="admin-help">يدعم رابط YouTube العادي أو Shorts أو Vimeo، وكذلك رابط ملف فيديو MP4 مباشر. سيظهر الفيديو داخل صفحة الشرح.</small>
+   </div>
+   <div class="group" id="tutorialDurationGroup" style="display:none"><label for="tutorialDuration">مدة الفيديو (اختياري)</label><input class="field" id="tutorialDuration" placeholder="مثال: 08:35"></div>
    <div class="group full" id="tutorialImageGroup" style="display:none"><label>رابط صورة إضافية (اختياري)</label><input class="field" id="tutorialImage" type="url" placeholder="رابط صورة إضافية (اختياري)"><label for="tutorialImageFile">أو اختر صورة إضافية من جهازك</label><input class="field" id="tutorialImageFile" type="file" accept="image/*"></div>
   </div>
   <div class="rowbtn"><button class="cta" id="publishBtn">نشر بهذا القسم</button><button class="admin-tab" id="cancelEdit" type="button" style="display:none">إلغاء التعديل</button><button class="iconbtn" id="logoutBtn">خروج</button></div>
@@ -362,6 +367,23 @@ function readGameInfo(x){
  if(typeof v==='object')return v;
  try{return JSON.parse(v)}catch{return {}}
 }
+function renderTutorialVideo(url,duration=''){
+ const raw=String(url||'').trim();
+ if(!raw)return '';
+ let embed='';
+ try{
+  const u=new URL(raw);
+  if(['youtube.com','www.youtube.com','m.youtube.com','youtu.be','www.youtu.be'].includes(u.hostname)){
+   let id=u.hostname.includes('youtu.be')?u.pathname.split('/').filter(Boolean)[0]:(u.searchParams.get('v')||u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1]);
+   if(id&&/^[A-Za-z0-9_-]{6,20}$/.test(id))embed='https://www.youtube-nocookie.com/embed/'+id;
+  }else if(['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(u.hostname)){
+   const id=u.pathname.split('/').filter(Boolean).pop();if(/^\d+$/.test(id||''))embed='https://player.vimeo.com/video/'+id;
+  }
+ }catch{}
+ const isMp4=/\.mp4(?:$|[?#])/i.test(raw);
+ const player=embed?`<iframe src="${esc(embed)}" title="فيديو الشرح" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:isMp4?`<video controls playsinline preload="metadata"><source src="${esc(raw)}" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>`:`<a class="linkbtn" href="${esc(raw)}" target="_blank" rel="noopener noreferrer">▶ فتح فيديو الشرح</a>`;
+ return `<section class="tutorial-video-wrap"><h2>▶ مشاهدة الشرح بالفيديو ${duration?`<small style="color:#9fb1ce;font-weight:400">· ${esc(duration)}</small>`:''}</h2><div class="tutorial-video-frame">${player}</div>${!embed&&!isMp4?'<div class="tutorial-video-note">هذا الرابط لا يدعم العرض داخل الموقع؛ افتحه لمشاهدة الفيديو.</div>':''}</section>`;
+}
 function showDetail(id){
  const x=items.find(i=>String(i.id)===String(id));if(!x)return;
  $('home').style.display='none';$('detailPage').classList.add('show');
@@ -386,7 +408,7 @@ function showDetail(id){
   ${fields.length?`<section class="detail-info-grid">${fields.map(([label,value])=>`<div class="detail-info"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('')}</section>`:''}
   ${x.description?`<section class="detail-description-wrap"><h2>التفاصيل</h2><div class="detail-description">${esc(x.description)}</div></section>`:''}
   <div class="detail-actions">
-   ${video?`<a class="linkbtn" href="${esc(video)}" target="_blank" rel="noopener">▶ مشاهدة فيديو الشرح</a>`:''}
+   ${video?renderTutorialVideo(video,readGameInfo(x).tutorialDuration):''}
    ${extra?`<a class="linkbtn" href="${esc(extra)}" target="_blank" rel="noopener">عرض الصورة الإضافية</a>`:''}
    ${launcher?`<a class="linkbtn primary" href="${esc(launcher)}" target="_blank" rel="noopener noreferrer">🎮 تشغيل اللعبة على البلايستيشن</a>`:''}
    ${link?`<a class="linkbtn primary" href="${esc(link)}" target="_blank" rel="noopener">⬇ رابط التحميل</a>`:''}
@@ -445,9 +467,9 @@ $('loginBtn').onclick=async()=>{
 };
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();admin=false;await check()};
 const editorFields={
- program:{note:'إدارة التطبيقات: أضف اسم التطبيق وحجمه ورابط تحميله وصورته ووصفه.',name:'اسم التطبيق',namePlaceholder:'مثال: اسم البرنامج',sizeLabel:'حجم التطبيق',sizePlaceholder:'مثال: 250 MB',urlLabel:'رابط تحميل التطبيق',descriptionLabel:'وصف التطبيق',descriptionPlaceholder:'اكتب وظيفة التطبيق وطريقة استخدامه...',showSize:true,showUrl:true,showVideo:false,showExtra:false,showGameInfo:false},
- tutorial:{note:'إدارة الشروحات: أضف عنوان الشرح والوصف ورابط الفيديو والصورة الإضافية عند الحاجة.',name:'عنوان الشرح',namePlaceholder:'مثال: شرح تثبيت البرنامج',sizeLabel:'—',sizePlaceholder:'',urlLabel:'—',descriptionLabel:'تفاصيل الشرح',descriptionPlaceholder:'اكتب خطوات الشرح أو ملخصه هنا...',showSize:false,showUrl:false,showVideo:true,showExtra:true,showGameInfo:false},
- port:{note:'إدارة البورتات: أضف اسم البورت وحجمه ورابط تحميله ومعلومات التوافق.',name:'اسم البورت',namePlaceholder:'مثال: اسم اللعبة أو البورت',sizeLabel:'حجم البورت',sizePlaceholder:'مثال: 4.5 GB',urlLabel:'رابط تحميل البورت',descriptionLabel:'تفاصيل البورت والتوافق',descriptionPlaceholder:'اكتب معلومات البورت والأجهزة أو الإصدارات المتوافقة...',showSize:true,showUrl:true,showVideo:false,showExtra:false,showGameInfo:true}
+ program:{note:'إدارة التطبيقات: أضف اسم التطبيق وحجمه ورابط تحميله وصورته ووصفه.',name:'اسم التطبيق',namePlaceholder:'مثال: اسم البرنامج',sizeLabel:'حجم التطبيق',sizePlaceholder:'مثال: 250 MB',urlLabel:'رابط تحميل التطبيق',descriptionLabel:'وصف التطبيق',descriptionPlaceholder:'اكتب وظيفة التطبيق وطريقة استخدامه...',showSize:true,showUrl:true,showVideo:false,showDuration:false,showExtra:false,showGameInfo:false},
+ tutorial:{note:'إدارة الشروحات بالفيديو: أضف عنوان الدرس، رابط الفيديو، مدته، وصورة الغلاف، ثم اكتب ملخص الخطوات.',name:'عنوان الشرح',namePlaceholder:'مثال: شرح تثبيت البرنامج',sizeLabel:'—',sizePlaceholder:'',urlLabel:'—',descriptionLabel:'تفاصيل الشرح',descriptionPlaceholder:'اكتب خطوات الشرح أو ملخصه هنا...',showSize:false,showUrl:false,showVideo:true,showDuration:true,showExtra:true,showGameInfo:false},
+ port:{note:'إدارة البورتات: أضف اسم البورت وحجمه ورابط تحميله ومعلومات التوافق.',name:'اسم البورت',namePlaceholder:'مثال: اسم اللعبة أو البورت',sizeLabel:'حجم البورت',sizePlaceholder:'مثال: 4.5 GB',urlLabel:'رابط تحميل البورت',descriptionLabel:'تفاصيل البورت والتوافق',descriptionPlaceholder:'اكتب معلومات البورت والأجهزة أو الإصدارات المتوافقة...',showSize:true,showUrl:true,showVideo:false,showDuration:false,showExtra:false,showGameInfo:true}
 };
 function setFieldVisible(id,visible){$(id).style.display=visible?'flex':'none'}
 function updateEditorFields(){
@@ -457,7 +479,7 @@ function updateEditorFields(){
  $('sizeLabel').textContent=f.sizeLabel;$('size').placeholder=f.sizePlaceholder;
  $('urlLabel').textContent=f.urlLabel;$('descriptionLabel').textContent=f.descriptionLabel;$('description').placeholder=f.descriptionPlaceholder;
  setFieldVisible('sizeGroup',f.showSize);setFieldVisible('urlGroup',f.showUrl);
- setFieldVisible('videoGroup',f.showVideo);setFieldVisible('tutorialImageGroup',f.showExtra);setFieldVisible('gameInfoGroup',f.showGameInfo);
+ setFieldVisible('videoGroup',f.showVideo);setFieldVisible('tutorialDurationGroup',!!f.showDuration);setFieldVisible('tutorialImageGroup',f.showExtra);setFieldVisible('gameInfoGroup',f.showGameInfo);
  $('imageLabel').textContent=adminKind==='tutorial'?'صورة غلاف الشرح (اختياري)':adminKind==='port'?'صورة البورت الرئيسية (اختياري)':'صورة التطبيق الرئيسية (اختياري)';
  $('publishBtn').textContent=editingId?'حفظ التعديلات':'نشر '+(adminKind==='program'?'التطبيق':adminKind==='tutorial'?'الشرح':'البورت');
 }
@@ -473,7 +495,7 @@ document.querySelectorAll('[data-admin-kind]').forEach(b=>b.onclick=()=>selectAd
 let editingId=null;
 function resetEditor(){
  editingId=null;
- ['name','size','url','image','tutorialImage','video','description','publisher','developer','platform','releaseYear','gameMode','gameVersion','updateVersion','region','cusa','launcherUrl'].forEach(id=>$(id).value='');
+ ['name','size','url','image','tutorialImage','video','tutorialDuration','description','publisher','developer','platform','releaseYear','gameMode','gameVersion','updateVersion','region','cusa','launcherUrl'].forEach(id=>$(id).value='');
  ['imageFile','tutorialImageFile'].forEach(id=>$(id).value='');
  $('cancelEdit').style.display='none';updateEditorFields();
 }
@@ -513,7 +535,7 @@ $('publishBtn').onclick=async()=>{
    tutorial_image_url:adminKind==='tutorial'?(finalExtra||null):null,
    video_url:adminKind==='tutorial'?(video||null):null,
    description:$('description').value.trim()||null,
-   game_info:adminKind==='port'?{publisher:$('publisher').value.trim(),developer:$('developer').value.trim(),platform:$('platform').value.trim(),releaseYear:$('releaseYear').value.trim(),gameMode:$('gameMode').value.trim(),gameVersion:$('gameVersion').value.trim(),updateVersion:$('updateVersion').value.trim(),region:$('region').value.trim(),cusa:$('cusa').value.trim(),launcherUrl:launcher||''}:{}
+   game_info:adminKind==='tutorial'?{tutorialDuration:$('tutorialDuration').value.trim()} : adminKind==='port'?{publisher:$('publisher').value.trim(),developer:$('developer').value.trim(),platform:$('platform').value.trim(),releaseYear:$('releaseYear').value.trim(),gameMode:$('gameMode').value.trim(),gameVersion:$('gameVersion').value.trim(),updateVersion:$('updateVersion').value.trim(),region:$('region').value.trim(),cusa:$('cusa').value.trim(),launcherUrl:launcher||''}:{}
   };
   msg('publishStatus',editingId?'جارٍ حفظ التعديلات...':'جارٍ النشر...');
   const result=editingId?await sb.from('yasir_items').update(payload).eq('id',editingId):await sb.from('yasir_items').insert(payload);
@@ -527,7 +549,7 @@ $('adminList').onclick=async e=>{
  if(edit&&admin){
   const x=items.find(i=>String(i.id)===String(edit.dataset.edit));if(!x)return;
   editingId=x.id;adminKind=x.kind;selectAdminKind(x.kind);
-  $('name').value=x.name||'';$('size').value=x.size_label||'';$('url').value=x.link_url||'';$('image').value=x.image_url||'';$('tutorialImage').value=x.tutorial_image_url||'';$('video').value=x.video_url||'';$('description').value=x.description||'';const gi=readGameInfo(x);$('publisher').value=gi.publisher||'';$('developer').value=gi.developer||'';$('platform').value=gi.platform||'';$('releaseYear').value=gi.releaseYear||'';$('gameMode').value=gi.gameMode||'';$('gameVersion').value=gi.gameVersion||'';$('updateVersion').value=gi.updateVersion||'';$('region').value=gi.region||'';$('cusa').value=gi.cusa||'';$('launcherUrl').value=gi.launcherUrl||'';
+  $('name').value=x.name||'';$('size').value=x.size_label||'';$('url').value=x.link_url||'';$('image').value=x.image_url||'';$('tutorialImage').value=x.tutorial_image_url||'';$('video').value=x.video_url||'';$('tutorialDuration').value=(readGameInfo(x).tutorialDuration)||'';$('description').value=x.description||'';const gi=readGameInfo(x);$('publisher').value=gi.publisher||'';$('developer').value=gi.developer||'';$('platform').value=gi.platform||'';$('releaseYear').value=gi.releaseYear||'';$('gameMode').value=gi.gameMode||'';$('gameVersion').value=gi.gameVersion||'';$('updateVersion').value=gi.updateVersion||'';$('region').value=gi.region||'';$('cusa').value=gi.cusa||'';$('launcherUrl').value=gi.launcherUrl||'';
   updateEditorFields();$('cancelEdit').style.display='inline-block';msg('publishStatus','أنت تعدّل الآن: '+x.name);$('name').focus();$('name').scrollIntoView({behavior:'smooth',block:'center'});return;
  }
  const b=e.target.closest('[data-del]');if(!b||!admin)return;
@@ -574,7 +596,7 @@ async function loadSupportInbox(){
  $('supportAdminList').innerHTML='<div class="empty">جارٍ تحميل الرسائل...</div>';
  const {data,error}=await sb.from('yasir_support_messages').select('*').order('created_at',{ascending:false});
  if(error){$('supportAdminList').innerHTML=`<div class="empty">تعذر تحميل الرسائل: ${esc(error.message)}. تأكد من تشغيل SQL.</div>`;return}
- $('supportAdminList').innerHTML=data?.length?data.map(t=>`<article class="support-ticket"><div class="admin-entry-head"><strong>${esc(t.subject)}</strong><small>${t.status==='replied'?'تم الرد':'جديد'} · ${esc(new Date(t.created_at).toLocaleString('ar-IQ'))}</small></div><small>الطلب #${esc(t.id)} · الاسم: ${esc(t.name)} · التواصل: ${esc(t.contact||'غير مذكور')}</small><p>${esc(t.message)}</p><label>رد الإدارة</label><textarea class="field" rows="3" id="reply-${esc(t.id)}" maxlength="2500">${esc(t.reply||'')}</textarea><div class="support-ticket-actions"><button class="cta" data-reply="${esc(t.id)}">حفظ الرد</button></div></article>`).join(''):'<div class="empty">ماكو رسائل دعم حالياً.</div>';
+ $('supportAdminList').innerHTML=data?.length?data.map(t=>`<article class="support-ticket"><div class="admin-entry-head"><strong>${esc(t.subject)}</strong><small>${t.status==='replied'?'تم الرد':'جديد'} · ${esc(new Date(t.created_at).toLocaleString('ar-IQ'))}</small></div><small>الطلب #${esc(t.id)} · الاسم: ${esc(t.name)} · التواصل: ${esc(t.contact||'غير مذكور')}</small><p>${esc(t.message)}</p><label>رد الإدارة</label><textarea class="field" rows="3" id="reply-${esc(t.id)}" maxlength="2500">${esc(t.reply||'')}</textarea><div class="support-ticket-actions"><button class="cta" data-reply="${esc(t.id)}">حفظ الرد</button><button class="cta secondary" data-delete-reply="${esc(t.id)}" type="button">حذف الرد</button></div></article>`).join(''):'<div class="empty">ماكو رسائل دعم حالياً.</div>';
 }
 $('supportInboxTab').onclick=()=>{
  if(!admin){msg('loginStatus','سجّل دخولك أولاً.');return}
@@ -584,6 +606,15 @@ $('supportInboxTab').onclick=()=>{
 };
 $('refreshSupportBtn').onclick=loadSupportInbox;
 $('supportAdminList').onclick=async e=>{
+ const deleteBtn=e.target.closest('[data-delete-reply]');
+ if(deleteBtn&&admin){
+  const id=deleteBtn.dataset.deleteReply;
+  if(!confirm('متأكد تريد حذف رد الإدارة عن هذا الطلب؟'))return;
+  deleteBtn.disabled=true;deleteBtn.textContent='جارٍ الحذف...';
+  const {error}=await sb.from('yasir_support_messages').update({reply:null,status:'new',replied_at:null}).eq('id',id);
+  if(error){alert('تعذر حذف الرد: '+error.message);deleteBtn.disabled=false;deleteBtn.textContent='حذف الرد';return}
+  await loadSupportInbox();return;
+ }
  const b=e.target.closest('[data-reply]');if(!b||!admin)return;
  const id=b.dataset.reply,reply=$('reply-'+id).value.trim();
  b.disabled=true;b.textContent='جارٍ الحفظ...';
