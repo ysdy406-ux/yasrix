@@ -26,6 +26,15 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .bottom{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));z-index:7;background:#111b34ee;backdrop-filter:blur(14px);border:1px solid #3b527d;border-radius:22px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 12px 35px #0009}.bottom button{border:0;background:transparent;color:#9db2d3;padding:8px 3px;border-radius:15px;font-size:11px}.bottom button span{display:block;font-size:20px;margin-bottom:4px}.bottom button.active{background:linear-gradient(145deg,#234b8b,#172d59);color:#eaf4ff}
 .overlay{position:fixed;inset:0;background:#030712c9;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#111d37;border:1px solid #3a5687;border-radius:20px;padding:20px;box-shadow:0 25px 70px #000b}.modal h2{margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.group{display:flex;flex-direction:column;gap:6px}.group.full{grid-column:1/-1}.group label{font-size:12px;color:#a8bad8}.modal .field{margin:0}.rowbtn{display:flex;gap:8px;margin-top:15px}.status{color:#85d7ff;font-size:13px;line-height:1.7;margin-top:10px}.adminlist{margin-top:18px;display:grid;gap:8px}.adminrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#0c162b;border:1px solid #263b62;border-radius:11px;font-size:13px}.danger{background:#552b3a!important;border-color:#8c4a5e!important}
 footer{text-align:center;color:#65799c;font-size:12px;padding:32px 12px}
+.social-links{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 auto 14px}
+.social-link{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:15px;
+ background:linear-gradient(145deg,#172b50,#0d1930);border:1px solid #36527f;color:#eaf4ff;
+ transition:transform .18s,border-color .18s,box-shadow .18s}
+.social-link:hover{transform:translateY(-3px);border-color:#75baff;box-shadow:0 7px 22px #2876df44}
+.social-link svg{width:23px;height:23px;display:block}
+.social-link.youtube{color:#ff5555}.social-link.telegram{color:#68bdff}
+.social-caption{font-size:12px;color:#91a6c8;margin-bottom:8px}
+
 @media(max-width:760px){.shell{padding:18px 13px}.hero{min-height:300px;padding:25px 22px}.controller{width:30%;font-size:55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:135px}}
 @media(max-width:480px){.top{height:68px;padding:0 13px}.brandname{font-size:16px}.logo{width:42px;height:42px}.hero{display:block;min-height:355px;padding:25px 20px}.controller{position:absolute;left:18px;bottom:18px;width:125px;opacity:.72;font-size:48px}.hero-copy{max-width:100%}.hero h1{font-size:34px}.hero p{max-width:250px;font-size:13px}.categories{gap:7px}.cat{padding:14px 5px}.cat strong{font-size:12px}.cat .ico{font-size:23px}.grid{gap:10px}.thumb{height:115px}.cardbody{padding:11px}.card h3{font-size:15px}.desc{font-size:12px}.formgrid{grid-template-columns:1fr}.group.full{grid-column:auto}.sectionhead h2{font-size:20px}}
 
@@ -43,6 +52,11 @@ footer{text-align:center;color:#65799c;font-size:12px;padding:32px 12px}
 .admin-entry-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .admin-entry small{color:#9db4d5;display:block;margin-top:5px}
 .admin-help{font-size:12px;color:#9fb1ce;line-height:1.8;margin:8px 0 14px}
+.admin-list-tools{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:9px;margin:12px 0 8px}
+.admin-list-tools .field{min-width:0}
+.admin-list-count{font-size:12px;color:#9db4d5;margin:4px 2px 8px}
+@media(max-width:480px){.admin-list-tools{grid-template-columns:1fr}}
+
 
 /* YASIR GAMES V2.0 refresh */
 :root{--bg:#070b16;--panel:#101a30;--line:#293e65;--blue:#4f9cff;--cyan:#82ddff}
@@ -97,7 +111,18 @@ body{background:radial-gradient(ellipse at 80% -10%,#1d3a70 0,transparent 38%),r
  </div>
 <section class="detail-page" id="detailPage"><button class="linkbtn" id="backHome" style="margin-bottom:14px">← الرجوع للمكتبة</button><div id="detailContent"></div></section>
 </main>
-<footer>YASIR GAMES © 2026 • V2.0</footer>
+<footer>
+ <div class="social-caption">تابعني على منصاتي</div>
+ <div class="social-links" aria-label="روابط التواصل">
+  <a class="social-link youtube" href="https://youtube.com/@yasirkani?si=G7jyV1bfrQLVrepM" target="_blank" rel="noopener noreferrer" aria-label="قناة يوتيوب" title="YouTube">
+   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+  </a>
+  <a class="social-link telegram" href="https://t.me/bbeerrtt" aria-label="قناة تلغرام" title="Telegram" style="position:relative;z-index:20;pointer-events:auto" onclick="window.location.href='https://t.me/bbeerrtt';return false;">
+   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.5 1.2Z"/></svg>
+  </a>
+ </div>
+ YASIR GAMES © 2026 • V2.0
+</footer>
 <nav class="bottom">
  <button class="active" data-kind="program"><span>▣</span>البرامج</button>
  <button data-kind="tutorial"><span>▤</span>الشروحات</button>
@@ -134,6 +159,16 @@ body{background:radial-gradient(ellipse at 80% -10%,#1d3a70 0,transparent 38%),r
   <div class="rowbtn"><button class="cta" id="publishBtn">نشر بهذا القسم</button><button class="admin-tab" id="cancelEdit" type="button" style="display:none">إلغاء التعديل</button><button class="iconbtn" id="logoutBtn">خروج</button></div>
   <div class="status" id="publishStatus"></div>
   <h3 style="margin-top:22px">العناصر المنشورة بهذا القسم</h3>
+  <div class="admin-list-tools">
+   <input class="field" id="adminSearch" type="search" placeholder="ابحث بالمنشورات القديمة...">
+   <select class="field" id="adminSort" aria-label="ترتيب المنشورات">
+    <option value="new">الأحدث أولاً</option>
+    <option value="old">الأقدم أولاً</option>
+    <option value="az">الاسم: أ إلى ي</option>
+    <option value="za">الاسم: ي إلى أ</option>
+   </select>
+  </div>
+  <div class="admin-list-count" id="adminListCount">0 منشور</div>
   <div class="adminlist" id="adminList"></div>
  </div>
 </div></div>
@@ -176,8 +211,18 @@ function render(){
  renderAdminList();
 }
 function renderAdminList(){
- const list=items.filter(x=>x.kind===adminKind);
- $('adminList').innerHTML=list.length?list.map(x=>`<div class="admin-entry"><div class="admin-entry-head"><div><strong>${esc(x.name)}</strong><small>${esc((x.description||'بدون وصف').slice(0,100))}</small></div><div class="admin-entry-actions"><button class="small-action edit" data-edit="${esc(x.id)}">تعديل</button><button class="small-action delete" data-del="${esc(x.id)}" aria-label="حذف">حذف</button></div></div></div>`).join(''):'<div class="empty">ماكو عناصر منشورة بهذا القسم.</div>';
+ const q=($('adminSearch')?.value||'').trim().toLocaleLowerCase('ar');
+ const sort=$('adminSort')?.value||'new';
+ const list=items.filter(x=>x.kind===adminKind&&
+  ((x.name||'')+' '+(x.description||'')+' '+(x.size_label||'')).toLocaleLowerCase('ar').includes(q));
+ list.sort((a,b)=>{
+  if(sort==='az')return String(a.name||'').localeCompare(String(b.name||''),'ar');
+  if(sort==='za')return String(b.name||'').localeCompare(String(a.name||''),'ar');
+  const da=new Date(a.created_at||0).getTime(),db=new Date(b.created_at||0).getTime();
+  return sort==='old'?da-db:db-da;
+ });
+ $('adminListCount').textContent=`${list.length} من ${items.filter(x=>x.kind===adminKind).length} منشور`;
+ $('adminList').innerHTML=list.length?list.map(x=>`<div class="admin-entry"><div class="admin-entry-head"><div><strong>${esc(x.name)}</strong><small>${esc((x.description||'بدون وصف').slice(0,100))}</small></div><div class="admin-entry-actions"><button class="small-action edit" data-edit="${esc(x.id)}">تعديل</button><button class="small-action delete" data-del="${esc(x.id)}" aria-label="حذف">حذف</button></div></div></div>`).join(''):`<div class="empty">${q ? "ماكو منشورات تطابق البحث." : "ماكو عناصر منشورة بهذا القسم."}</div>`;
 }
 function choose(k){
  active=k;
@@ -207,6 +252,8 @@ document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',(
 $('cards').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)showDetail(b.dataset.open)});
 $('backHome').onclick=()=>{$('detailPage').classList.remove('show');$('home').style.display='block';render()};
 $('search').addEventListener('input',render);
+$('adminSearch').addEventListener('input',renderAdminList);
+$('adminSort').addEventListener('change',renderAdminList);
 $('sort').addEventListener('change',render);
 $('searchFocus').onclick=()=>$('search').focus();
 $('browseBtn').onclick=()=>$('cards').scrollIntoView({behavior:'smooth'});
