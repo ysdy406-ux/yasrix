@@ -23,7 +23,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .tools{display:flex;gap:10px;margin:16px 0}.tools input{flex:1;min-width:0}.field{width:100%;background:#0b1428;border:1px solid #293e66;color:white;padding:12px 14px;border-radius:12px;outline:none}.field:focus{border-color:#5da9ff}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:linear-gradient(155deg,#14213d,#0e1729);border:1px solid #263b62;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#4c8bd5}.thumb{width:100%;height:170px;object-fit:cover;background:linear-gradient(140deg,#1b3768,#101a31);display:grid;place-items:center;color:#76baff;font-size:45px}.cardbody{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.card h3{margin:0;font-size:18px}.desc{font-size:13px;line-height:1.8;color:#aebbd3;min-height:24px}.meta{display:flex;justify-content:space-between;color:#91a7cb;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:5px}.linkbtn{display:inline-block;text-align:center;text-decoration:none;border-radius:10px;padding:10px 12px;background:#1b3158;border:1px solid #355889;color:#d9eaff;font-size:13px;flex:1}.linkbtn.primary{background:linear-gradient(110deg,#286fd0,#438fe9);border-color:transparent;color:white}
 .empty{padding:34px;text-align:center;color:#93a5c5;border:1px dashed #31466d;border-radius:16px;grid-column:1/-1}
-.bottom{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 24px));z-index:7;background:#111b34ee;backdrop-filter:blur(14px);border:1px solid #3b527d;border-radius:22px;padding:8px;display:grid;grid-template-columns:repeat(6,1fr);box-shadow:0 12px 35px #0009}.bottom button{border:0;background:transparent;color:#9db2d3;padding:8px 2px;border-radius:15px;font-size:10px}.bottom button span{display:block;font-size:20px;margin-bottom:4px}.bottom button.active{background:linear-gradient(145deg,#234b8b,#172d59);color:#eaf4ff}
+.bottom{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 24px));z-index:7;background:#111b34ee;backdrop-filter:blur(14px);border:1px solid #3b527d;border-radius:22px;padding:8px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));box-shadow:0 12px 35px #0009}.bottom button{border:0;background:transparent;color:#9db2d3;padding:8px 2px;border-radius:15px;font-size:10px}.bottom button span{display:block;font-size:20px;margin-bottom:4px}.bottom button.active{background:linear-gradient(145deg,#234b8b,#172d59);color:#eaf4ff}
 .overlay{position:fixed;inset:0;background:#030712c9;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#111d37;border:1px solid #3a5687;border-radius:20px;padding:20px;box-shadow:0 25px 70px #000b}.modal h2{margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.group{display:flex;flex-direction:column;gap:6px}.group.full{grid-column:1/-1}.group label{font-size:12px;color:#a8bad8}.modal .field{margin:0}.rowbtn{display:flex;gap:8px;margin-top:15px}.status{color:#85d7ff;font-size:13px;line-height:1.7;margin-top:10px}.adminlist{margin-top:18px;display:grid;gap:8px}.adminrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#0c162b;border:1px solid #263b62;border-radius:11px;font-size:13px}.danger{background:#552b3a!important;border-color:#8c4a5e!important}
 footer{text-align:center;color:#65799c;font-size:12px;padding:32px 12px}
 .social-links{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 auto 14px}
@@ -127,11 +127,83 @@ body{background:radial-gradient(ellipse at 80% -10%,#1d3a70 0,transparent 38%),r
 @media(min-width:601px){.admin-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 
+
+/* YASIR GAMES MAX — BLACK / RED redesign */
+:root{
+ --bg:#080808;--nav:#111;--panel:#151515;--panel2:#202020;--line:#3b2023;
+ --blue:#ef3038;--cyan:#ff646b;--white:#f7f4f4;--muted:#aaa0a1
+}
+body{
+ background:radial-gradient(ellipse at 80% -10%,#4a1016 0,transparent 38%),
+ radial-gradient(ellipse at 5% 35%,#241012 0,transparent 32%),#080808;
+ color:var(--white)
+}
+.top{background:#0b0b0bf2;border-bottom:1px solid #612127;box-shadow:0 8px 30px #0008}
+.logo{background:linear-gradient(145deg,#ff303a,#5d080e);border-color:#ff6970;box-shadow:0 0 25px #ed1c2b55}
+.version,.social-caption{color:#c18b8e}
+.iconbtn{background:#171011;border-color:#5b252a;color:#ffdadd}
+.hero{background:linear-gradient(120deg,#3c1015 0%,#1b1012 55%,#0d0d0d 100%);border-color:#873039;box-shadow:0 18px 55px #000a}
+.hero:before,.hero:after{border-color:#ff667044}
+.eyebrow,.detail-kicker{color:#ff747b}
+.hero h1 span{background:linear-gradient(90deg,#ff9a9f,#f22d39);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#d0bfc0}
+.controller{background:linear-gradient(145deg,#51151b,#170d0f);border-color:#a63a43;color:#ff747b;box-shadow:inset 0 0 30px #ff334422,0 20px 40px #0008}
+.cta{background:linear-gradient(110deg,#b90f1b,#f23843);box-shadow:0 8px 25px #c5152444}
+.cat{background:linear-gradient(145deg,#211315,#111);border-color:#4d2529;color:#f6e8e9}
+.cat .ico{color:#ff626b}
+.cat.active{border-color:#f04a54;background:linear-gradient(145deg,#58171e,#251012);box-shadow:0 0 22px #e51d2b25}
+.cat:after{background:linear-gradient(90deg,transparent,#ff6871,transparent)}
+.field{background:#101010;border-color:#4a282b;color:#fff}
+.field:focus{border-color:#f04a54;box-shadow:0 0 0 3px #f04a5425}
+.card{background:linear-gradient(155deg,#1c1516,#101010);border-color:#3d2527;box-shadow:0 10px 28px #0005}
+.card:hover{border-color:#e94a54;box-shadow:0 18px 35px #0008}
+.cardbody{background:linear-gradient(180deg,#1b1415,#101010)}
+.thumb{background:linear-gradient(140deg,#4a141a,#151010);color:#ff737b}
+.meta{color:#c48d91}.desc{color:#c3b5b6}
+.linkbtn{background:#281518;border-color:#673039;color:#ffe7e8}
+.linkbtn.primary{background:linear-gradient(110deg,#b70f1c,#ed303b);color:white}
+.bottom{background:#100c0df2;border-color:#713039;box-shadow:0 14px 40px #000c}
+.bottom button{color:#b9a5a7}
+.bottom button.active{background:linear-gradient(145deg,#671923,#2b1115);color:#fff}
+.modal{background:linear-gradient(145deg,#1c1415,#0d0d0d);border-color:#78323a}
+.admin-tab{background:#171112;border-color:#55262c;color:#f0dfe0}
+.admin-tab.active{background:#681923;border-color:#f05b64;color:white}
+.admin-entry,.support-ticket{background:#100e0e;border-color:#48262a}
+.admin-entry:hover{border-color:#a9444d}
+.detail-panel{background:transparent}
+.detail-social-actions{background:#141011;border-color:#51262c}
+.detail-social-actions button{background:#291518;border-color:#653039}
+.detail-social-actions .rate{background:linear-gradient(145deg,#49204f,#25152c);border-color:#75477c}
+.detail-social-actions .share{background:linear-gradient(145deg,#54191f,#291216);border-color:#84343d}
+.detail-social-actions .fav{background:linear-gradient(145deg,#463018,#2a1d12);border-color:#79603b}
+.detail-chip,.detail-stat,.detail-info-grid,.detail-description-wrap{background:#141011;border-color:#49272b}
+.detail-info{background:#1b1415;border-color:#48262a}
+.detail-info span{color:#c49b9e}.detail-info strong{color:#fff}
+.detail-stat b{color:#ff737b}
+.detail-description{color:#e0d2d3}
+.tutorial-video-wrap,.support-card{background:#141011;border-color:#542930}
+.support-card p,.support-track p{color:#c5b2b4}
+.support-code{background:#0c090a;border-color:#71343c}
+.editor-mode-note{background:#2b1115;border-color:#713039;color:#f3c9cc}
+.empty{background:#120e0f;border-color:#5a3035;color:#c5abad}
+.social-link{background:linear-gradient(145deg,#291518,#100d0e);border-color:#653039}
+.social-link:hover{border-color:#ff737b;box-shadow:0 7px 22px #e51d2b44}
+.social-link.telegram{color:#ff777d}
+footer{color:#927e80}
+.danger,.small-action.delete{background:#5a1720!important;border-color:#a7444e!important}
+.small-action{background:#241417;border-color:#693039;color:#ffe5e6}
+.small-action.edit{background:#4a171d}
+@media(max-width:600px){
+ .bottom{grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;padding:6px}
+ .bottom button{padding:7px 0;font-size:8px;min-width:0}
+ .bottom button span{font-size:16px}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
- <div class="brand"><div class="logo">Y</div><div><div class="brandname">YASIR GAMES MAX</div><div class="version">YASIR TOOLS • V 2.2</div></div></div>
+ <div class="brand"><div class="logo">Y</div><div><div class="brandname">YASIR GAMES MAX</div><div class="version">BLACK RED EDITION • V 3.1</div></div></div>
  <div class="top-actions"><button class="iconbtn" id="searchFocus" aria-label="بحث">⌕</button><button class="iconbtn" id="adminOpen" aria-label="الإدارة">☰</button></div>
 </header>
 <main class="shell">
@@ -146,6 +218,7 @@ body{background:radial-gradient(ellipse at 80% -10%,#1d3a70 0,transparent 38%),r
   <button class="cat" data-kind="tutorial"><span class="ico">▤</span><strong>الشروحات</strong></button>
   <button class="cat" data-kind="port"><span class="ico">▦</span><strong>البورتات</strong></button>
   <button class="cat" data-kind="save_data"><span class="ico">💾</span><strong>سيف داتا</strong></button>
+  <button class="cat" data-kind="games"><span class="ico">🎮</span><strong>الألعاب</strong></button>
  </section>
  <section class="support-box" id="supportSection" style="display:none">
   <div class="sectionhead"><div><h2>🎧 الدعم الفني</h2><p>واجهتك مشكلة؟ أرسلها إلينا وتابع رد الإدارة من هنا.</p></div></div>
@@ -181,7 +254,7 @@ body{background:radial-gradient(ellipse at 80% -10%,#1d3a70 0,transparent 38%),r
    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.5 1.2Z"/></svg>
   </a>
  </div>
- YASIR GAMES MAX © 2026 • V2.2
+ YASIR GAMES MAX © 2026 • V3.0
 </footer>
 <nav class="bottom">
  <button class="active" data-kind="program"><span>▣</span>البرامج</button>
@@ -246,7 +319,7 @@ grant select, update, delete on public.yasir_support_messages to authenticated;<
 
 alter table public.yasir_items
   add constraint yasir_items_kind_check
-  check (kind in ('program', 'tutorial', 'port', 'save_data'));
+  check (kind in ('program', 'tutorial', 'port', 'save_data', 'games'));
 
 alter table public.yasir_items
   alter column link_url drop not null;</pre><p>إذا لم تشغّل هذا الأمر، سيُحفظ السيف داتا بطريقة متوافقة مع القيد القديم ويظهر في قسمه الصحيح.</p></details>
@@ -255,6 +328,7 @@ alter table public.yasir_items
    <button class="admin-tab" data-admin-kind="tutorial">▤ الشروحات</button>
    <button class="admin-tab" data-admin-kind="port">▦ البورتات</button>
    <button class="admin-tab" data-admin-kind="save_data">💾 سيف داتا</button>
+   <button class="admin-tab" data-admin-kind="games">🎮 الألعاب</button>
    <button class="admin-tab" id="supportInboxTab" type="button">✉ رسائل الدعم</button>
   </div>
   <section class="support-inbox" id="supportInbox">
@@ -276,9 +350,12 @@ alter table public.yasir_items
      <div class="group"><label>طور اللعب</label><input class="field" id="gameMode" placeholder="مثال: فردي / جماعي"></div>
      <div class="group"><label>إصدار اللعبة</label><input class="field" id="gameVersion" placeholder="مثال: v1.00"></div>
      <div class="group"><label>إصدار التحديث</label><input class="field" id="updateVersion" placeholder="مثال: v1.04"></div>
+     <div class="group" id="gameArabicGroup"><label for="gameArabic">لغة اللعبة</label><select class="field" id="gameArabic"><option value="">حدد حالة التعريب</option><option value="معرّبة">معرّبة</option><option value="غير معرّبة">غير معرّبة</option><option value="تعريب جزئي">تعريب جزئي</option></select></div>
+     <div class="group" id="updateFileNameGroup"><label for="updateFileName">اسم ملف التحديث</label><input class="field" id="updateFileName" placeholder="مثال: Game Update v1.04"></div>
+     <div class="group full" id="updateFileUrlGroup"><label for="updateFileUrl">رابط ملف التحديث</label><input class="field" id="updateFileUrl" type="url" placeholder="https://..." dir="ltr"><small class="admin-help">سيظهر زر مستقل لتنزيل التحديث داخل صفحة تفاصيل اللعبة.</small></div>
      <div class="group"><label>الريجن</label><input class="field" id="region" placeholder="مثال: EUR"></div>
      <div class="group"><label>رقم CUSA</label><input class="field" id="cusa" placeholder="مثال: CUSA36843"></div>
-     <div class="group full"><label>رابط لانشر تشغيل اللعبة على البلايستيشن (اختياري)</label><input class="field" id="launcherUrl" type="url" placeholder="https://..."><small class="admin-help">أضف رابط صفحة اللانشر؛ سيظهر زر تشغيل في تفاصيل البورت ويفتح هذا الرابط.</small></div>
+     <div class="group full" id="launcherGroup"><label>رابط لانشر تشغيل البورت على البلايستيشن (اختياري)</label><input class="field" id="launcherUrl" type="url" placeholder="https://..."><small class="admin-help">خاص بقسم البورتات فقط.</small></div>
     </div>
     <small class="admin-help">هذه المعلومات اختيارية، وتظهر فقط إذا كتبتها. مخصصة لمعلومات الألعاب والبورتات.</small>
    </div>
@@ -334,7 +411,7 @@ const ADMIN_UID='602728ec-8522-47d2-906a-8bc9523ced15';
 const ready=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY&&!SUPABASE_ANON_KEY.includes('PUT_')&&ADMIN_UID&&!ADMIN_UID.includes('PUT_');
 const sb=ready?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const $=id=>document.getElementById(id);
-const labels={program:'التطبيقات',tutorial:'الشروحات',port:'البورتات',save_data:'سيف داتا'};
+const labels={program:'التطبيقات',tutorial:'الشروحات',port:'البورتات',save_data:'سيف داتا',games:'الألعاب'};
 let active='program',adminKind='program',items=[],admin=false;
 // توافق مع قواعد البيانات القديمة التي لا تسمح بقيمة save_data داخل kind.
 // نخزّن السيف داتا كـ port في العمود، ونميّزه داخل game_info ثم نعرضه كقسم مستقل.
@@ -342,9 +419,9 @@ function normalizeItem(row){
  if(!row)return row;
  let info=row.game_info||{};
  if(typeof info==='string'){try{info=JSON.parse(info)}catch{info={}}}
- return {...row,kind:(row.kind==='port'&&info.entryType==='save_data')?'save_data':row.kind,game_info:info};
+ return {...row,kind:(row.kind==='port'&&['save_data','games'].includes(info.entryType))?info.entryType:row.kind,game_info:info};
 }
-function storedKind(kind){return kind==='save_data'?'port':kind;}
+function storedKind(kind){return ['save_data','games'].includes(kind)?'port':kind;}
 const safe=u=>{try{let x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
 const IMAGE_BUCKET='yasir-images';
 async function uploadImage(file,folder){
@@ -436,7 +513,7 @@ function showDetail(id){
  $('home').style.display='none';$('detailPage').classList.add('show');
  const image=safe(x.image_url),extra=safe(x.tutorial_image_url),video=safe(x.video_url),link=safe(x.link_url);
  const info=readGameInfo(x),launcher=safe(info.launcherUrl||'');
- const fields=[['اللعبة',info.saveGame],['المنصة',info.savePlatform||info.platform],['الريجن',info.saveRegion],['إصدار اللعبة',info.saveVersion],['نسبة التختيم',info.saveCompletion],['الفصل أو المرحلة',info.saveChapter],['مستوى الصعوبة',info.saveDifficulty],['نوع السيف',info.saveType],['محتويات السيف',info.saveContents],['الناشر',info.publisher],['المطور',info.developer],['المنصة',info.platform],['تاريخ الإصدار',info.releaseYear],['طور اللعب',info.gameMode],['إصدار اللعبة',info.gameVersion],['إصدار التحديث',info.updateVersion],['الريجن',info.region],['حجم اللعبة',x.size_label],['رقم CUSA',info.cusa]].filter(v=>String(v[1]||'').trim());
+ const fields=[['اللعبة',info.saveGame],['المنصة',info.savePlatform||info.platform],['الريجن',info.saveRegion],['إصدار اللعبة',info.saveVersion],['نسبة التختيم',info.saveCompletion],['الفصل أو المرحلة',info.saveChapter],['مستوى الصعوبة',info.saveDifficulty],['نوع السيف',info.saveType],['محتويات السيف',info.saveContents],['الناشر',info.publisher],['المطور',info.developer],['المنصة',info.platform],['تاريخ الإصدار',info.releaseYear],['طور اللعب',info.gameMode],['إصدار اللعبة',info.gameVersion],['إصدار التحديث',info.updateVersion],['لغة اللعبة',info.gameArabic],['اسم ملف التحديث',info.updateFileName],['الريجن',info.region],['حجم اللعبة',x.size_label],['رقم CUSA',info.cusa]].filter(v=>String(v[1]||'').trim());
  const favKey='yasir_favorites_v1',ratingKey='yasir_ratings_v1';
  let favorites=[];let ratings={};try{favorites=JSON.parse(localStorage.getItem(favKey)||'[]')}catch{};try{ratings=JSON.parse(localStorage.getItem(ratingKey)||'{}')}catch{};
  const isFav=favorites.includes(String(x.id));
@@ -457,9 +534,10 @@ function showDetail(id){
   <div class="detail-actions">
    ${video?renderTutorialVideo(video,readGameInfo(x).tutorialDuration):''}
    ${extra?`<a class="linkbtn" href="${esc(extra)}" target="_blank" rel="noopener">عرض الصورة الإضافية</a>`:''}
-   ${launcher?`<a class="linkbtn primary" href="${esc(launcher)}" target="_blank" rel="noopener noreferrer">🎮 تشغيل اللعبة على البلايستيشن</a>`:''}
+   ${launcher&&x.kind==='port'?`<a class="linkbtn primary" href="${esc(launcher)}" target="_blank" rel="noopener noreferrer">🎮 فتح لانشر البورت</a>`:''}
    ${link?`<a class="linkbtn primary" href="${esc(link)}" target="_blank" rel="noopener">⬇ رابط التحميل</a>`:''}
-   ${!video&&!extra&&!link&&!launcher?'<div class="empty">لا توجد روابط إضافية لهذا العنصر حالياً.</div>':''}
+   ${safe(info.updateFileUrl)?`<a class="linkbtn" href="${esc(safe(info.updateFileUrl))}" target="_blank" rel="noopener noreferrer">⬇ تحميل التحديث${info.updateFileName?' · '+esc(info.updateFileName):''}</a>`:''}
+   ${!video&&!extra&&!link&&!(launcher&&x.kind==='port')&&!safe(info.updateFileUrl)?'<div class="empty">لا توجد روابط إضافية لهذا العنصر حالياً.</div>':''}
   </div>
  </article>`;
 }
@@ -517,7 +595,8 @@ const editorFields={
  program:{note:'إدارة التطبيقات: أضف اسم التطبيق وحجمه ورابط تحميله وصورته ووصفه.',name:'اسم التطبيق',namePlaceholder:'مثال: اسم البرنامج',sizeLabel:'حجم التطبيق',sizePlaceholder:'مثال: 250 MB',urlLabel:'رابط تحميل التطبيق',descriptionLabel:'وصف التطبيق',descriptionPlaceholder:'اكتب وظيفة التطبيق وطريقة استخدامه...',showSize:true,showUrl:true,showVideo:false,showDuration:false,showExtra:false,showGameInfo:false},
  tutorial:{note:'إدارة الشروحات بالفيديو: أضف عنوان الدرس، رابط الفيديو، مدته، وصورة الغلاف، ثم اكتب ملخص الخطوات.',name:'عنوان الشرح',namePlaceholder:'مثال: شرح تثبيت البرنامج',sizeLabel:'—',sizePlaceholder:'',urlLabel:'—',descriptionLabel:'تفاصيل الشرح',descriptionPlaceholder:'اكتب خطوات الشرح أو ملخصه هنا...',showSize:false,showUrl:false,showVideo:true,showDuration:true,showExtra:true,showGameInfo:false},
  port:{note:'إدارة البورتات: أضف اسم البورت وحجمه ورابط تحميله ومعلومات التوافق.',name:'اسم البورت',namePlaceholder:'مثال: اسم اللعبة أو البورت',sizeLabel:'حجم البورت',sizePlaceholder:'مثال: 4.5 GB',urlLabel:'رابط تحميل البورت',descriptionLabel:'تفاصيل البورت والتوافق',descriptionPlaceholder:'اكتب معلومات البورت والأجهزة أو الإصدارات المتوافقة...',showSize:true,showUrl:true,showVideo:false,showDuration:false,showExtra:false,showGameInfo:true,showSaveData:false},
- save_data:{note:'إدارة سيف داتا: أضف ملف الحفظ ومعلومات اللعبة ونسبة التختيم ومحتويات الملف.',name:'عنوان السيف داتا',namePlaceholder:'مثال: GTA V — تختيم 100%',sizeLabel:'حجم الملف',sizePlaceholder:'مثال: 2 MB',urlLabel:'رابط تحميل السيف داتا',descriptionLabel:'شرح وملاحظات السيف داتا',descriptionPlaceholder:'اشرح طريقة الاستخدام والمتطلبات وأي ملاحظات مهمة...',showSize:true,showUrl:true,showVideo:false,showDuration:false,showExtra:false,showGameInfo:false,showSaveData:true}
+ save_data:{note:'إدارة سيف داتا: أضف ملف الحفظ ومعلومات اللعبة ونسبة التختيم ومحتويات الملف.',name:'عنوان السيف داتا',namePlaceholder:'مثال: GTA V — تختيم 100%',sizeLabel:'حجم الملف',sizePlaceholder:'مثال: 2 MB',urlLabel:'رابط تحميل السيف داتا',descriptionLabel:'شرح وملاحظات السيف داتا',descriptionPlaceholder:'اشرح طريقة الاستخدام والمتطلبات وأي ملاحظات مهمة...',showSize:true,showUrl:true,showVideo:false,showDuration:false,showExtra:false,showGameInfo:false,showSaveData:true},
+ games:{note:'إدارة الألعاب: أضف اسم اللعبة ورابطاً قانونياً أو رسمياً للتحميل/الشراء، وصورة ومعلومات الإصدار والمنصة.',name:'اسم اللعبة',namePlaceholder:'مثال: اسم اللعبة',sizeLabel:'حجم اللعبة',sizePlaceholder:'مثال: 25 GB',urlLabel:'رابط اللعبة الرسمي',descriptionLabel:'وصف اللعبة',descriptionPlaceholder:'اكتب نبذة عن اللعبة والمنصة ومتطلبات التشغيل...',showSize:true,showUrl:true,showVideo:false,showDuration:false,showExtra:false,showGameInfo:true,showSaveData:false}
 };
 function setFieldVisible(id,visible){$(id).style.display=visible?'flex':'none'}
 function updateEditorFields(){
@@ -527,6 +606,7 @@ function updateEditorFields(){
  $('sizeLabel').textContent=f.sizeLabel;$('size').placeholder=f.sizePlaceholder;
  $('urlLabel').textContent=f.urlLabel;$('descriptionLabel').textContent=f.descriptionLabel;$('description').placeholder=f.descriptionPlaceholder;
  setFieldVisible('sizeGroup',f.showSize);setFieldVisible('urlGroup',f.showUrl);
+ setFieldVisible('gameArabicGroup',adminKind==='games');setFieldVisible('updateFileNameGroup',adminKind==='games');setFieldVisible('updateFileUrlGroup',adminKind==='games');setFieldVisible('launcherGroup',adminKind==='port');
  setFieldVisible('videoGroup',f.showVideo);setFieldVisible('tutorialDurationGroup',!!f.showDuration);setFieldVisible('tutorialImageGroup',f.showExtra);setFieldVisible('gameInfoGroup',f.showGameInfo);setFieldVisible('saveDataGroup',!!f.showSaveData);
  $('imageLabel').textContent=adminKind==='tutorial'?'صورة غلاف الشرح (اختياري)':adminKind==='port'?'صورة البورت الرئيسية (اختياري)':adminKind==='save_data'?'صورة السيف داتا (اختياري)':'صورة التطبيق الرئيسية (اختياري)';
  $('publishBtn').textContent=editingId?'حفظ التعديلات':'نشر '+(adminKind==='program'?'التطبيق':adminKind==='tutorial'?'الشرح':adminKind==='port'?'البورت':'السيف داتا');
@@ -543,7 +623,7 @@ document.querySelectorAll('[data-admin-kind]').forEach(b=>b.onclick=()=>selectAd
 let editingId=null;
 function resetEditor(){
  editingId=null;
- ['name','size','url','image','tutorialImage','video','tutorialDuration','description','publisher','developer','platform','releaseYear','gameMode','gameVersion','updateVersion','region','cusa','launcherUrl','saveGame','savePlatform','saveRegion','saveVersion','saveCompletion','saveChapter','saveDifficulty','saveType','saveContents'].forEach(id=>$(id).value='');
+ ['name','size','url','image','tutorialImage','video','tutorialDuration','description','publisher','developer','platform','releaseYear','gameMode','gameVersion','updateVersion','gameArabic','updateFileName','updateFileUrl','region','cusa','launcherUrl','saveGame','savePlatform','saveRegion','saveVersion','saveCompletion','saveChapter','saveDifficulty','saveType','saveContents'].forEach(id=>$(id).value='');
  ['imageFile','tutorialImageFile'].forEach(id=>$(id).value='');
  $('cancelEdit').style.display='none';updateEditorFields();
 }
@@ -552,20 +632,23 @@ $('publishBtn').onclick=async()=>{
  if(!admin)return;
  const name=$('name').value.trim();
  if(!name){msg('publishStatus','اكتب الاسم أو العنوان أولاً.');$('name').focus();return}
- const hasDownload=adminKind==='program'||adminKind==='port'||adminKind==='save_data';
+ const hasDownload=['program','port','save_data','games'].includes(adminKind);
  const rawUrl=hasDownload?$('url').value.trim():'';
  const url=rawUrl?safe(rawUrl):'';
  const rawVideo=adminKind==='tutorial'?$('video').value.trim():'';
  const video=rawVideo?safe(rawVideo):'';
  const rawImage=$('image').value.trim(),image=rawImage?safe(rawImage):'';
- const rawLauncher=adminKind==='port'?$('launcherUrl').value.trim():'';
+ const rawLauncher=adminKind==='port' ? $('launcherUrl').value.trim() : '';
  const launcher=rawLauncher?safe(rawLauncher):'';
+ const rawUpdateUrl=adminKind==='games'?$('updateFileUrl').value.trim():'';
+ const updateFileUrl=rawUpdateUrl?safe(rawUpdateUrl):'';
  const rawExtra=adminKind==='tutorial'?$('tutorialImage').value.trim():'';
  const extra=rawExtra?safe(rawExtra):'';
  if(rawUrl&&!url){msg('publishStatus','رابط التحميل غير صحيح. استخدم رابطاً يبدأ بـ https:// أو http://');return}
  if(rawVideo&&!video){msg('publishStatus','رابط الفيديو غير صحيح.');return}
  if(rawImage&&!image){msg('publishStatus','رابط الصورة الرئيسية غير صحيح.');return}
  if(rawLauncher&&!launcher){msg('publishStatus','رابط اللانشر غير صحيح. استخدم رابطاً يبدأ بـ https:// أو http://');return}
+ if(rawUpdateUrl&&!updateFileUrl){msg('publishStatus','رابط ملف التحديث غير صحيح. استخدم رابطاً يبدأ بـ https:// أو http://');return}
  if(rawExtra&&!extra){msg('publishStatus','رابط الصورة الإضافية غير صحيح.');return}
  if(hasDownload&&!url){msg('publishStatus','أضف رابط التحميل لهذا العنصر.');$('url').focus();return}
  msg('publishStatus',editingId?'جارٍ تجهيز التعديلات ورفع الصور...':'جارٍ تجهيز المنشور ورفع الصور...');
@@ -583,7 +666,7 @@ $('publishBtn').onclick=async()=>{
    tutorial_image_url:adminKind==='tutorial'?(finalExtra||null):null,
    video_url:adminKind==='tutorial'?(video||null):null,
    description:$('description').value.trim()||null,
-   game_info:adminKind==='tutorial'?{tutorialDuration:$('tutorialDuration').value.trim()} : adminKind==='port'?{publisher:$('publisher').value.trim(),developer:$('developer').value.trim(),platform:$('platform').value.trim(),releaseYear:$('releaseYear').value.trim(),gameMode:$('gameMode').value.trim(),gameVersion:$('gameVersion').value.trim(),updateVersion:$('updateVersion').value.trim(),region:$('region').value.trim(),cusa:$('cusa').value.trim(),launcherUrl:launcher||''} : adminKind==='save_data'?{entryType:'save_data',saveGame:$('saveGame').value.trim(),savePlatform:$('savePlatform').value.trim(),saveRegion:$('saveRegion').value.trim(),saveVersion:$('saveVersion').value.trim(),saveCompletion:$('saveCompletion').value.trim(),saveChapter:$('saveChapter').value.trim(),saveDifficulty:$('saveDifficulty').value.trim(),saveType:$('saveType').value.trim(),saveContents:$('saveContents').value.trim()}:{}
+   game_info:adminKind==='tutorial'?{tutorialDuration:$('tutorialDuration').value.trim()} : ['port','games'].includes(adminKind)?{...(adminKind==='games'?{entryType:'games'}:{}),publisher:$('publisher').value.trim(),developer:$('developer').value.trim(),platform:$('platform').value.trim(),releaseYear:$('releaseYear').value.trim(),gameMode:$('gameMode').value.trim(),gameVersion:$('gameVersion').value.trim(),updateVersion:$('updateVersion').value.trim(),...(adminKind==='games'?{gameArabic:$('gameArabic').value,updateFileName:$('updateFileName').value.trim(),updateFileUrl:updateFileUrl||''}:{}),region:$('region').value.trim(),cusa:$('cusa').value.trim(),launcherUrl:launcher||''} : adminKind==='save_data'?{entryType:'save_data',saveGame:$('saveGame').value.trim(),savePlatform:$('savePlatform').value.trim(),saveRegion:$('saveRegion').value.trim(),saveVersion:$('saveVersion').value.trim(),saveCompletion:$('saveCompletion').value.trim(),saveChapter:$('saveChapter').value.trim(),saveDifficulty:$('saveDifficulty').value.trim(),saveType:$('saveType').value.trim(),saveContents:$('saveContents').value.trim()}:{}
   };
   msg('publishStatus',editingId?'جارٍ حفظ التعديلات...':'جارٍ النشر...');
   const result=editingId?await sb.from('yasir_items').update(payload).eq('id',editingId):await sb.from('yasir_items').insert(payload);
@@ -597,7 +680,7 @@ $('adminList').onclick=async e=>{
  if(edit&&admin){
   const x=items.find(i=>String(i.id)===String(edit.dataset.edit));if(!x)return;
   editingId=x.id;adminKind=x.kind;selectAdminKind(x.kind);
-  $('name').value=x.name||'';$('size').value=x.size_label||'';$('url').value=x.link_url||'';$('image').value=x.image_url||'';$('tutorialImage').value=x.tutorial_image_url||'';$('video').value=x.video_url||'';$('tutorialDuration').value=(readGameInfo(x).tutorialDuration)||'';$('description').value=x.description||'';const gi=readGameInfo(x);$('publisher').value=gi.publisher||'';$('developer').value=gi.developer||'';$('platform').value=gi.platform||'';$('releaseYear').value=gi.releaseYear||'';$('gameMode').value=gi.gameMode||'';$('gameVersion').value=gi.gameVersion||'';$('updateVersion').value=gi.updateVersion||'';$('region').value=gi.region||'';$('cusa').value=gi.cusa||'';$('launcherUrl').value=gi.launcherUrl||'';$('saveGame').value=gi.saveGame||'';$('savePlatform').value=gi.savePlatform||'';$('saveRegion').value=gi.saveRegion||'';$('saveVersion').value=gi.saveVersion||'';$('saveCompletion').value=gi.saveCompletion||'';$('saveChapter').value=gi.saveChapter||'';$('saveDifficulty').value=gi.saveDifficulty||'';$('saveType').value=gi.saveType||'';$('saveContents').value=gi.saveContents||'';
+  $('name').value=x.name||'';$('size').value=x.size_label||'';$('url').value=x.link_url||'';$('image').value=x.image_url||'';$('tutorialImage').value=x.tutorial_image_url||'';$('video').value=x.video_url||'';$('tutorialDuration').value=(readGameInfo(x).tutorialDuration)||'';$('description').value=x.description||'';const gi=readGameInfo(x);$('publisher').value=gi.publisher||'';$('developer').value=gi.developer||'';$('platform').value=gi.platform||'';$('releaseYear').value=gi.releaseYear||'';$('gameMode').value=gi.gameMode||'';$('gameVersion').value=gi.gameVersion||'';$('updateVersion').value=gi.updateVersion||'';$('gameArabic').value=gi.gameArabic||'';$('updateFileName').value=gi.updateFileName||'';$('updateFileUrl').value=gi.updateFileUrl||'';$('region').value=gi.region||'';$('cusa').value=gi.cusa||'';$('launcherUrl').value=gi.launcherUrl||'';$('saveGame').value=gi.saveGame||'';$('savePlatform').value=gi.savePlatform||'';$('saveRegion').value=gi.saveRegion||'';$('saveVersion').value=gi.saveVersion||'';$('saveCompletion').value=gi.saveCompletion||'';$('saveChapter').value=gi.saveChapter||'';$('saveDifficulty').value=gi.saveDifficulty||'';$('saveType').value=gi.saveType||'';$('saveContents').value=gi.saveContents||'';
   updateEditorFields();$('cancelEdit').style.display='inline-block';msg('publishStatus','أنت تعدّل الآن: '+x.name);$('name').focus();$('name').scrollIntoView({behavior:'smooth',block:'center'});return;
  }
  const b=e.target.closest('[data-del]');if(!b||!admin)return;
@@ -622,7 +705,7 @@ $('sendSupportBtn').onclick=async()=>{
   if(error)throw error;
   $('ticketId').value=data;$('ticketKey').value=key;
   msg('supportStatus','وصلتنا مشكلتك بنجاح. احتفظ ببيانات المتابعة الظاهرة بالأسفل.');
-  $('ticketStatus').innerHTML=`رقم الطلب: <span class="support-code">${esc(data.id)}</span><br>رمز المتابعة: <span class="support-code">${esc(key)}</span>`;
+  $('ticketStatus').innerHTML=`رقم الطلب: <span class="support-code">${esc(data)}</span><br>رمز المتابعة: <span class="support-code">${esc(key)}</span>`;
   $('supportSubject').value='';$('supportMessage').value='';
  }catch(err){msg('supportStatus','تعذر إرسال المشكلة. تأكد من إعداد جدول الدعم في لوحة الإدارة. '+(err?.message||''))}
  finally{$('sendSupportBtn').disabled=false}
