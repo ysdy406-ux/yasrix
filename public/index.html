@@ -245,7 +245,8 @@ footer{color:#927e80}
  <div class="sectionhead"><div><h2 id="listTitle">أحدث البرامج</h2><p id="listSub">كل البرامج وروابطها بمكان واحد</p></div></div>
  <div class="tools"><input class="field" id="search" placeholder="ابحث بالاسم أو الوصف..."><select class="field sort-select" id="sort"><option value="new">الأحدث أولاً</option><option value="old">الأقدم أولاً</option><option value="az">الاسم: أ إلى ي</option><option value="za">الاسم: ي إلى أ</option></select></div>
  <div class="results-line"><span id="resultCount">0 عنصر</span><span>تتحدث المكتبة تلقائياً عند إعادة التحميل</span></div>
- <section id="cards" class="grid"><div class="empty">جاري تجهيز المكتبة...</div></section>\n <nav id="pagination" class="pagination" aria-label="صفحات المكتبة"></nav>
+ <section id="cards" class="grid"><div class="empty">جاري تجهيز المكتبة...</div></section>
+ <nav id="pagination" class="pagination" aria-label="صفحات المكتبة"></nav>
  </div>
 <section class="detail-page" id="detailPage"><button class="linkbtn" id="backHome" style="margin-bottom:14px">← الرجوع للمكتبة</button><div id="detailContent"></div></section>
 </main>
@@ -451,13 +452,16 @@ const ready=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY&&!SUPABASE_AN
 const sb=ready?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const $=id=>document.getElementById(id);
 const labels={program:'التطبيقات',tutorial:'الشروحات',port:'البورتات',save_data:'سيف داتا'};
-let active='program',adminKind='program',items=[],catalogItems=[],admin=false;\nconst PAGE_SIZE=24;let catalogPage=0,catalogTotal=0,catalogLoading=false;
+let active='program',adminKind='program',items=[],catalogItems=[],admin=false;
+const PAGE_SIZE=24;let catalogPage=0,catalogTotal=0,catalogLoading=false,catalogRequest=0;
+let searchTimer,adminRequest=0;
 // توافق مع قواعد البيانات القديمة التي لا تسمح بقيمة save_data داخل kind.
 // نخزّن السيف داتا كـ port في العمود، ونميّزه داخل game_info ثم نعرضه كقسم مستقل.
 function normalizeItem(row){
  if(!row)return row;
  let info=row.game_info||{};
  if(typeof info==='string'){try{info=JSON.parse(info)}catch{info={}}}
+ if(!info||typeof info!=='object'||Array.isArray(info))info={};
  return {...row,kind:(row.kind==='port'&&info.entryType==='save_data')?info.entryType:row.kind,game_info:info};
 }
 function storedKind(kind){return kind==='save_data'?'port':kind;}
@@ -496,7 +500,6 @@ function render(){
    </div></article>`;
  }).join(''):'<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث ثانية.</div>';
  renderPagination();
- renderAdminList();
 }
 function renderPagination(){
  const pages=Math.ceil(catalogTotal/PAGE_SIZE), box=$('pagination');
@@ -522,14 +525,25 @@ function renderAdminList(){
  $('adminListCount').textContent=`${list.length} من ${items.filter(x=>x.kind===adminKind).length} منشور`;
  $('adminList').innerHTML=list.length?list.map(x=>`<div class="admin-entry"><div class="admin-entry-head"><div><strong>${esc(x.name)}</strong><small>${esc((x.description||'بدون وصف').slice(0,100))}</small></div><div class="admin-entry-actions"><button class="small-action edit" data-edit="${esc(x.id)}">تعديل</button><button class="small-action delete" data-del="${esc(x.id)}" aria-label="حذف">حذف</button></div></div></div>`).join(''):`<div class="empty">${q ? "ماكو منشورات تطابق البحث." : "ماكو عناصر منشورة بهذا القسم."}</div>`;
 }
+const catalogSelectors='.hero,.sectionhead,.categories,.tools,.results-line,#cards,#pagination';
+function setCatalogVisible(visible){
+ Array.from($('home').children).filter(el=>el.matches(catalogSelectors)).forEach(el=>el.style.display=visible?'':'none');
+}
 function choose(k){
+ if(!Object.prototype.hasOwnProperty.call(labels,k))return Promise.resolve();
+ clearTimeout(searchTimer);
  $('supportSection').style.display='none';
- ['.hero','.sectionhead','.categories','.tools','.results-line','#cards'].forEach(sel=>document.querySelectorAll('#home '+sel).forEach(el=>el.style.display=''));
+ setCatalogVisible(true);
  $('bottomSupport').classList.remove('active');
+ if(active!==k)$('search').value='';
  active=k;
- document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===k));
+ catalogPage=0;
+ document.querySelectorAll('[data-kind]').forEach(b=>{
+  const selected=b.dataset.kind===k;
+  b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));
+ });
  $('home').style.display='block';$('detailPage').classList.remove('show');
- render();
+ return load();
 }
 function readGameInfo(x){
  const v=x.game_info;
@@ -561,14 +575,15 @@ async function trackItemCounter(itemId, counterType){
   const {data,error}=await sb.rpc('yasir_track_item',{p_item_id:String(itemId),p_type:counterType});
   if(error){console.warn('Counter update failed:',error.message);return}
   const row=Array.isArray(data)?data[0]:data;
-  const item=items.find(v=>String(v.id)===String(itemId))||catalogItems.find(v=>String(v.id)===String(itemId));
-  if(item&&row){
-   item.views=Number(row.views||0);
-   item.downloads=Number(row.downloads||0);
-   document.querySelectorAll('.detail-stats').forEach(el=>{
-    el.innerHTML=`<span class="detail-stat">👁 <b>${item.views}</b> مشاهدة</span><span class="detail-stat">⬇ <b>${item.downloads}</b> تحميل</span>`;
-   });
-   render();
+  if(row){
+   const matches=[...items,...catalogItems].filter(v=>String(v.id)===String(itemId));
+   matches.forEach(item=>{item.views=Number(row.views||0);item.downloads=Number(row.downloads||0)});
+   if($('detailContent').dataset.itemId===String(itemId)){
+    document.querySelectorAll('.detail-stats').forEach(el=>{
+     el.innerHTML=`<span class="detail-stat">👁 <b>${Number(row.views||0)}</b> مشاهدة</span><span class="detail-stat">⬇ <b>${Number(row.downloads||0)}</b> تحميل</span>`;
+    });
+   }
+   if(!catalogLoading&&catalogItems.some(v=>String(v.id)===String(itemId)))render();
   }
  }catch(err){console.warn('Counter update failed:',err)}
 }
@@ -584,6 +599,7 @@ function trackItemViewOnce(itemId){
 function showDetail(id){
  const x=catalogItems.find(i=>String(i.id)===String(id))||items.find(i=>String(i.id)===String(id));if(!x)return;
  $('home').style.display='none';$('detailPage').classList.add('show');
+ $('detailContent').dataset.itemId=String(x.id);
  const image=safe(x.image_url),extra=safe(x.tutorial_image_url),video=safe(x.video_url),link=safe(x.link_url);
  const info=readGameInfo(x),launcher=safe(info.launcherUrl||'');
  const fields=[['اللعبة',info.saveGame],['المنصة',info.savePlatform||info.platform],['الريجن',info.saveRegion],['إصدار اللعبة',info.saveVersion],['نسبة التختيم',info.saveCompletion],['الفصل أو المرحلة',info.saveChapter],['مستوى الصعوبة',info.saveDifficulty],['نوع السيف',info.saveType],['محتويات السيف',info.saveContents],['الناشر',info.publisher],['المطور',info.developer],['المنصة',info.platform],['تاريخ الإصدار',info.releaseYear],['تصنيف اللعبة',info.gameGenre],['طور اللعب',info.gameMode],['إصدار اللعبة',info.gameVersion],['إصدار التحديث',info.updateVersion],['لغة اللعبة',info.gameArabic],['اسم ملف التحديث',info.updateFileName],['الريجن',info.region],['حجم اللعبة',x.size_label],['رقم CUSA',info.cusa]].filter(v=>String(v[1]||'').trim());
@@ -626,64 +642,112 @@ $('detailContent').addEventListener('click',async e=>{
  if(share){const id=share.dataset.share,x=items.find(i=>String(i.id)===id);const url=location.href.split('#')[0]+'#item-'+encodeURIComponent(id);if(navigator.share){try{await navigator.share({title:x?.name||'YASIR GAMES MAX',text:'شاهد هذا العنصر على YASIR GAMES MAX',url})}catch{}}else if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(url);alert('تم نسخ رابط المشاركة.')}catch{alert('تعذر نسخ الرابط تلقائياً.')}}else alert('انسخ رابط الصفحة من المتصفح للمشاركة.');}
 });
 document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.kind)));
-$('cards').addEventListener('click',e=>{const card=e.target.closest('.card[data-open]');if(card)showDetail(card.dataset.open)});
+$('cards').addEventListener('click',e=>{if(e.target.closest('[data-retry-catalog]')){load();return}const card=e.target.closest('.card[data-open]');if(card)showDetail(card.dataset.open)});
 $('cards').addEventListener('keydown',e=>{const card=e.target.closest('.card[data-open]');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showDetail(card.dataset.open)}});
-$('backHome').onclick=()=>{$('detailPage').classList.remove('show');$('home').style.display='block';render()};
-let searchTimer; $('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{catalogPage=0;load()},350)});
+$('backHome').onclick=()=>{$('detailPage').classList.remove('show');$('home').style.display='block'};
+$('search').addEventListener('input',()=>{
+ clearTimeout(searchTimer);
+ catalogPage=0;
+ // Invalidate any previous search or section request immediately.
+ ++catalogRequest;showCatalogLoading();
+ searchTimer=setTimeout(load,350);
+});
 $('adminSearch').addEventListener('input',renderAdminList);
 $('adminSort').addEventListener('change',renderAdminList);
-$('sort').addEventListener('change',()=>{catalogPage=0;load()});\n$('pagination').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b||b.disabled)return;catalogPage=Number(b.dataset.page);load();$('cards').scrollIntoView({behavior:'smooth',block:'start'})});
+$('sort').addEventListener('change',()=>{clearTimeout(searchTimer);catalogPage=0;load()});
+$('pagination').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b||b.disabled)return;catalogPage=Number(b.dataset.page);load();$('cards').scrollIntoView({behavior:'smooth',block:'start'})});
 $('searchFocus').onclick=()=>$('search').focus();
 $('browseBtn').onclick=()=>$('cards').scrollIntoView({behavior:'smooth'});
 $('bottomSupport').onclick=()=>{
  $('home').style.display='block';$('detailPage').classList.remove('show');
- ['.hero','.sectionhead','.categories','.tools','.results-line','#cards'].forEach(sel=>document.querySelectorAll('#home '+sel).forEach(el=>el.style.display='none'));
+ setCatalogVisible(false);
  $('supportSection').style.display='block';
- document.querySelectorAll('[data-kind]').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('[data-kind]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});
  $('bottomSupport').classList.add('active');
  $('supportSection').scrollIntoView({behavior:'smooth',block:'start'});
 };
-function openAdmin(){$('adminModal').classList.add('show')}
+function openAdmin(){$('adminModal').classList.add('show');if(admin)loadAdminItems()}
 $('adminOpen').onclick=openAdmin;$('bottomAdmin').onclick=openAdmin;$('closeAdmin').onclick=()=>$('adminModal').classList.remove('show');
 $('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))$('adminModal').classList.remove('show')});
+function showCatalogLoading(){
+ catalogLoading=true;catalogItems=[];catalogTotal=0;
+ $('listTitle').textContent='أحدث '+labels[active];
+ $('listSub').textContent='تصفح '+labels[active]+' المتاحة';
+ $('resultCount').textContent='جارٍ تحميل '+labels[active]+'...';
+ $('pagination').innerHTML='';
+ $('cards').setAttribute('aria-busy','true');
+ $('cards').innerHTML='<div class="empty">جارٍ تحميل '+labels[active]+'...</div>';
+}
 async function load(){
- if(!ready){$('cards').innerHTML='<div class="empty">تعذر الاتصال بقاعدة البيانات.</div>';return}
- if(catalogLoading)return;catalogLoading=true;
- $('cards').innerHTML='<div class="empty">جاري تحميل الصفحة...</div>';
+ clearTimeout(searchTimer);
+ // Every new request supersedes the old one, even when it is still pending.
+ const request=++catalogRequest,kind=active,page=catalogPage;
+ showCatalogLoading();
  try{
-  const q=$('search').value.trim().replace(/[,%()]/g,' ');
+  if(!ready||!sb)throw new Error('Database is not configured');
+  const q=$('search').value.trim().replace(/[,%()]/g,' ').trim();
   const sort=$('sort')?.value||'new';
   let query=sb.from('yasir_items').select('*',{count:'exact'});
-  if(active==='save_data')query=query.eq('kind','port').eq('game_info->>entryType','save_data');
-  else query=query.eq('kind',active);
+  if(kind==='save_data'){
+   // Support both legacy marked ports and native save_data rows.
+   query=query.or('kind.eq.save_data,and(kind.eq.port,game_info->>entryType.eq.save_data)');
+  }else if(kind==='port'){
+   // Keep ordinary ports including older records without game_info.
+   query=query.eq('kind','port').or('game_info->>entryType.is.null,game_info->>entryType.neq.save_data');
+  }else query=query.eq('kind',kind);
   if(q)query=query.or(`name.ilike.%${q}%,description.ilike.%${q}%`);
   if(sort==='az')query=query.order('name',{ascending:true});
   else if(sort==='za')query=query.order('name',{ascending:false});
   else query=query.order('created_at',{ascending:sort==='old'});
-  const from=catalogPage*PAGE_SIZE;
+  query=query.order('id',{ascending:true});
+  const from=page*PAGE_SIZE;
   const {data,error,count}=await query.range(from,from+PAGE_SIZE-1);
+  if(request!==catalogRequest)return;
   if(error)throw error;
-  catalogItems=(data||[]).map(normalizeItem);catalogTotal=count||0;
-  if(catalogTotal&&catalogPage>=Math.ceil(catalogTotal/PAGE_SIZE)){catalogPage=Math.max(0,Math.ceil(catalogTotal/PAGE_SIZE)-1);catalogLoading=false;return load()}
-  render();
+  catalogItems=(data||[]).map(normalizeItem);catalogTotal=count??catalogItems.length;
+  if(catalogTotal&&page>=Math.ceil(catalogTotal/PAGE_SIZE)){
+   catalogPage=Math.ceil(catalogTotal/PAGE_SIZE)-1;return load();
+  }
+  if(!catalogTotal)catalogPage=0;
+  catalogLoading=false;render();
  }catch(error){
-  $('cards').innerHTML='<div class="empty">تعذر تحميل المحتوى. حاول تحديث الصفحة.</div>';
+  if(request!==catalogRequest)return;
+  $('resultCount').textContent='تعذر تحميل '+labels[kind];
+  $('cards').innerHTML='<div class="empty">تعذر تحميل المحتوى. <button type="button" class="page-btn" data-retry-catalog>إعادة المحاولة</button></div>';
   $('pagination').innerHTML='';
   console.error('Catalog pagination error:',error);
- }finally{catalogLoading=false}
+ }finally{
+  if(request===catalogRequest){catalogLoading=false;$('cards').setAttribute('aria-busy','false')}
+ }
 }
 async function loadAdminItems(){
  if(!admin||!ready)return;
- const {data,error}=await sb.from('yasir_items').select('*').order('created_at',{ascending:false});
- if(error){console.error('Admin list load failed:',error);return}
- items=(data||[]).map(normalizeItem);renderAdminList();
+ const request=++adminRequest,all=[],batch=500;
+ $('adminListCount').textContent='جارٍ تحميل المنشورات...';
+ try{
+  for(let start=0;;start+=batch){
+   const {data,error}=await sb.from('yasir_items').select('*').order('created_at',{ascending:false}).order('id',{ascending:true}).range(start,start+batch-1);
+   if(request!==adminRequest||!admin)return;
+   if(error)throw error;
+   all.push(...(data||[]));
+   if(!data||data.length<batch)break;
+  }
+  items=all.map(normalizeItem);renderAdminList();
+ }catch(error){
+  if(request!==adminRequest||!admin)return;
+  console.error('Admin list load failed:',error);
+  $('adminListCount').textContent='تعذر تحميل المنشورات';
+  $('adminList').innerHTML='<div class="empty">تعذر تحميل المنشورات. أعد فتح لوحة الإدارة للمحاولة.</div>';
+ }
 }
 async function check(){
  if(!ready){$('loginBox').style.display='block';$('editorBox').style.display='none';return}
  const {data:{session}}=await sb.auth.getSession();
+ const wasAdmin=admin;
  admin=!!session&&session.user.id===ADMIN_UID;
  $('loginBox').style.display=admin?'none':'block';$('editorBox').style.display=admin?'block':'none';
- renderAdminList();
+ if(admin&&!wasAdmin)await loadAdminItems();
+ if(!admin){++adminRequest;items=[];renderAdminList()}
 }
 $('loginBtn').onclick=async()=>{
  if(!ready){msg('loginStatus','تعذر الاتصال بالإعدادات الحالية.');return}
@@ -773,7 +837,7 @@ $('publishBtn').onclick=async()=>{
   msg('publishStatus',editingId?'جارٍ حفظ التعديلات...':'جارٍ النشر...');
   const result=editingId?await sb.from('yasir_items').update(payload).eq('id',editingId):await sb.from('yasir_items').insert(payload);
   if(result.error){msg('publishStatus','تعذر الحفظ: '+result.error.message);return}
-  const wasEditing=!!editingId;resetEditor();msg('publishStatus',wasEditing?'تم تحديث العنصر بنجاح.':'تم نشر العنصر بنجاح.');await load();
+  const wasEditing=!!editingId;resetEditor();msg('publishStatus',wasEditing?'تم تحديث العنصر بنجاح.':'تم نشر العنصر بنجاح.');await Promise.all([load(),loadAdminItems()]);
  }catch(err){msg('publishStatus',err?.message||'حدث خطأ غير متوقع. حاول مرة ثانية.');}
  finally{$('publishBtn').disabled=false;}
 };
@@ -789,7 +853,7 @@ $('adminList').onclick=async e=>{
  if(!confirm('تريد تحذف هذا العنصر نهائياً؟'))return;
  const {error}=await sb.from('yasir_items').delete().eq('id',b.dataset.del);
  if(error){msg('publishStatus','تعذر الحذف: '+error.message);return}
- msg('publishStatus','تم حذف العنصر.');await load();
+ msg('publishStatus','تم حذف العنصر.');await Promise.all([load(),loadAdminItems()]);
 };
 // نظام استقبال المشاكل والرد عليها
 function makeSupportKey(){return crypto.randomUUID()}
@@ -867,7 +931,7 @@ $('supportAdminList').onclick=async e=>{
 // العودة إلى محرر المنشورات عند اختيار أي قسم إداري
 const originalSelectAdminKind=selectAdminKind;
 selectAdminKind=function(k){$('contentAdminEditor').style.display='block';$('supportInbox').classList.remove('show');document.querySelectorAll('.admin-tab').forEach(b=>{if(b.dataset.adminKind)b.classList.toggle('active',b.dataset.adminKind===k)});originalSelectAdminKind(k)};
-selectAdminKind('program');choose('program');load().then(()=>{if(location.hash.startsWith('#item-'))showDetail(decodeURIComponent(location.hash.slice(6)))});check();
+selectAdminKind('program');choose('program').then(()=>{if(location.hash.startsWith('#item-'))showDetail(decodeURIComponent(location.hash.slice(6)))});check();
 sb?.auth.onAuthStateChange(()=>{check()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('adminModal').classList.remove('show')});
 </script>
