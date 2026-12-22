@@ -205,6 +205,13 @@ footer{color:#927e80}
  .bottom button span{font-size:16px}
 }
 
+/* Keep sign out available even in the support inbox or after scrolling. */
+.admin-modal-head{position:sticky;top:-20px;z-index:3;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 0;background:#1b1315;border-radius:8px}
+.admin-modal-head h2{font-size:clamp(16px,4.4vw,22px);margin:0;line-height:1.35;flex:1;min-width:0}
+.admin-modal-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.admin-modal-actions #logoutBtn{width:auto;min-width:54px;padding:0 10px;font-size:13px;white-space:nowrap}
+.admin-modal-actions button:disabled{opacity:.6;cursor:wait}
+#authStatus{flex-basis:100%;margin:0}#authStatus:empty{display:none}
 </style>
 </head>
 <body>
@@ -272,7 +279,7 @@ footer{color:#927e80}
 </nav>
 
 <div class="overlay" id="adminModal"><div class="modal">
- <div style="display:flex;justify-content:space-between;align-items:center"><h2>لوحة إدارة YASIR GAMES MAX</h2><button class="iconbtn" id="closeAdmin">×</button></div>
+ <div class="admin-modal-head"><h2>لوحة إدارة YASIR GAMES MAX</h2><div class="admin-modal-actions"><button class="iconbtn" id="logoutBtn" type="button" style="display:none" aria-label="تسجيل الخروج">خروج</button><button class="iconbtn" id="closeAdmin" type="button" aria-label="إغلاق لوحة الإدارة">×</button></div><div class="status" id="authStatus" role="status" aria-live="polite"></div></div>
  <div id="loginBox">
   <p class="desc">دخول خاص بالأدمن لإضافة التطبيقات والشروحات والبورتات وسيف داتا.</p>
   <div class="formgrid"><div class="group full"><label>البريد الإلكتروني</label><input class="field" id="email" type="email" autocomplete="username"></div><div class="group full"><label>كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password"></div></div>
@@ -425,7 +432,7 @@ alter table public.yasir_items
    <div class="group" id="tutorialDurationGroup" style="display:none"><label for="tutorialDuration">مدة الفيديو (اختياري)</label><input class="field" id="tutorialDuration" placeholder="مثال: 08:35"></div>
    <div class="group full" id="tutorialImageGroup" style="display:none"><label>رابط صورة إضافية (اختياري)</label><input class="field" id="tutorialImage" type="url" placeholder="رابط صورة إضافية (اختياري)"><label for="tutorialImageFile">أو اختر صورة إضافية من جهازك</label><input class="field" id="tutorialImageFile" type="file" accept="image/*"></div>
   </div>
-  <div class="rowbtn"><button class="cta" id="publishBtn">نشر بهذا القسم</button><button class="admin-tab" id="cancelEdit" type="button" style="display:none">إلغاء التعديل</button><button class="iconbtn" id="logoutBtn">خروج</button></div>
+  <div class="rowbtn"><button class="cta" id="publishBtn">نشر بهذا القسم</button><button class="admin-tab" id="cancelEdit" type="button" style="display:none">إلغاء التعديل</button></div>
   <div class="status" id="publishStatus"></div>
   <h3 style="margin-top:22px">العناصر المنشورة بهذا القسم</h3>
   <div class="admin-list-tools">
@@ -449,12 +456,17 @@ const SUPABASE_URL='https://kczovurqmffeuehnvjno.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_ft9-U5duY1NGAOhuy-58uA_Ztv5HX7J';
 const ADMIN_UID='602728ec-8522-47d2-906a-8bc9523ced15';
 const ready=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY&&!SUPABASE_ANON_KEY.includes('PUT_')&&ADMIN_UID&&!ADMIN_UID.includes('PUT_');
+// Keep the public library on the same visitor permissions, regardless of
+// whether the administrator is logged in. Only sb uses the admin session.
 const sb=ready?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const publicSb=ready?createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+ auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'yasir-public-catalog-v1'}
+}):null;
 const $=id=>document.getElementById(id);
 const labels={program:'التطبيقات',tutorial:'الشروحات',port:'البورتات',save_data:'سيف داتا'};
 let active='program',adminKind='program',items=[],catalogItems=[],admin=false;
 const PAGE_SIZE=24;let catalogPage=0,catalogTotal=0,catalogLoading=false,catalogRequest=0;
-let searchTimer,adminRequest=0;
+let searchTimer,adminRequest=0,supportRequest=0,adminSessionEpoch=0,authRevision=0,authAction='',adminLoadTimer;
 // توافق مع قواعد البيانات القديمة التي لا تسمح بقيمة save_data داخل kind.
 // نخزّن السيف داتا كـ port في العمود، ونميّزه داخل game_info ثم نعرضه كقسم مستقل.
 function normalizeItem(row){
@@ -571,8 +583,8 @@ function renderTutorialVideo(url,duration=''){
 
 async function trackItemCounter(itemId, counterType){
  try{
-  if(!ready||!sb||!itemId)return;
-  const {data,error}=await sb.rpc('yasir_track_item',{p_item_id:String(itemId),p_type:counterType});
+  if(!ready||!publicSb||!itemId)return;
+  const {data,error}=await publicSb.rpc('yasir_track_item',{p_item_id:String(itemId),p_type:counterType});
   if(error){console.warn('Counter update failed:',error.message);return}
   const row=Array.isArray(data)?data[0]:data;
   if(row){
@@ -684,10 +696,10 @@ async function load(){
  const request=++catalogRequest,kind=active,page=catalogPage;
  showCatalogLoading();
  try{
-  if(!ready||!sb)throw new Error('Database is not configured');
+  if(!ready||!publicSb)throw new Error('Database is not configured');
   const q=$('search').value.trim().replace(/[,%()]/g,' ').trim();
   const sort=$('sort')?.value||'new';
-  let query=sb.from('yasir_items').select('*',{count:'exact'});
+  let query=publicSb.from('yasir_items').select('*',{count:'exact'});
   if(kind==='save_data'){
    // Support both legacy marked ports and native save_data rows.
    query=query.or('kind.eq.save_data,and(kind.eq.port,game_info->>entryType.eq.save_data)');
@@ -721,12 +733,13 @@ async function load(){
  }
 }
 async function loadAdminItems(){
- if(!admin||!ready)return;
+ if(!admin||!ready||!publicSb)return;
+ clearTimeout(adminLoadTimer);
  const request=++adminRequest,all=[],batch=500;
  $('adminListCount').textContent='جارٍ تحميل المنشورات...';
  try{
   for(let start=0;;start+=batch){
-   const {data,error}=await sb.from('yasir_items').select('*').order('created_at',{ascending:false}).order('id',{ascending:true}).range(start,start+batch-1);
+   const {data,error}=await publicSb.from('yasir_items').select('*').order('created_at',{ascending:false}).order('id',{ascending:true}).range(start,start+batch-1);
    if(request!==adminRequest||!admin)return;
    if(error)throw error;
    all.push(...(data||[]));
@@ -740,24 +753,94 @@ async function loadAdminItems(){
   $('adminList').innerHTML='<div class="empty">تعذر تحميل المنشورات. أعد فتح لوحة الإدارة للمحاولة.</div>';
  }
 }
-async function check(){
- if(!ready){$('loginBox').style.display='block';$('editorBox').style.display='none';return}
- const {data:{session}}=await sb.auth.getSession();
+// No Supabase calls inside onAuthStateChange: the SDK can hold its auth lock.
+// Use the session received with the event, then schedule any later loading.
+function setAuthAction(action){
+ authAction=action;
+ $('loginBtn').disabled=!!action;
+ $('logoutBtn').disabled=!!action;
+ $('loginBtn').textContent=action==='login'?'جارٍ تسجيل الدخول...':'تسجيل الدخول';
+ $('logoutBtn').textContent=action==='logout'?'جارٍ الخروج...':'خروج';
+}
+function applyAuthSession(session){
  const wasAdmin=admin;
- admin=!!session&&session.user.id===ADMIN_UID;
- $('loginBox').style.display=admin?'none':'block';$('editorBox').style.display=admin?'block':'none';
- if(admin&&!wasAdmin)await loadAdminItems();
- if(!admin){++adminRequest;items=[];renderAdminList()}
+ admin=session?.user?.id===ADMIN_UID;
+ $('loginBox').style.display=admin?'none':'block';
+ $('editorBox').style.display=admin?'block':'none';
+ $('logoutBtn').style.display=admin?'inline-flex':'none';
+ if(admin!==wasAdmin)++adminSessionEpoch;
+ if(admin&&!wasAdmin){
+  $('password').value='';
+  msg('authStatus','');
+  clearTimeout(adminLoadTimer);
+  adminLoadTimer=setTimeout(()=>{if(admin)loadAdminItems()},0);
+ }
+ if(!admin&&wasAdmin){
+  // Invalidate all outstanding admin reads and clear private UI.
+  ++adminRequest;++supportRequest;clearTimeout(adminLoadTimer);
+  items=[];resetEditor();selectAdminKind('program');
+  $('adminSearch').value='';$('adminSort').value='new';renderAdminList();
+  $('supportAdminList').innerHTML='<div class="empty">اضغط تحديث الرسائل.</div>';
+  $('password').value='';msg('publishStatus','');msg('loginStatus','تم إنهاء جلسة الإدارة.');
+  msg('authStatus','');
+ }
+}
+async function check(){
+ if(!ready||!sb){applyAuthSession(null);return}
+ const revision=authRevision;
+ try{
+  const {data,error}=await sb.auth.getSession();
+  if(revision!==authRevision||authAction)return;
+  if(error)throw error;
+  applyAuthSession(data?.session||null);
+ }catch(err){
+  if(revision!==authRevision||authAction)return;
+  applyAuthSession(null);
+  console.warn('Session check failed:',err?.message||err);
+  msg('loginStatus','تعذر التحقق من جلسة الإدارة. سجّل الدخول أو حاول مرة أخرى.');
+ }
 }
 $('loginBtn').onclick=async()=>{
- if(!ready){msg('loginStatus','تعذر الاتصال بالإعدادات الحالية.');return}
- msg('loginStatus','جارٍ تسجيل الدخول...');
- const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
- if(error){msg('loginStatus','بيانات الدخول غير صحيحة أو الحساب غير مفعّل.');return}
- await check();
- if(!admin){await sb.auth.signOut();msg('loginStatus','هذا الحساب غير مصرح له كمدير.')}else msg('loginStatus','تم الدخول بنجاح.');
+ if(authAction)return;
+ if(!ready||!sb){msg('loginStatus','تعذر الاتصال بالإعدادات الحالية.');return}
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password){msg('loginStatus','اكتب البريد الإلكتروني وكلمة المرور.');return}
+ setAuthAction('login');msg('loginStatus','جارٍ تسجيل الدخول...');msg('authStatus','');
+ try{
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error){msg('loginStatus','تعذر تسجيل الدخول. تحقق من البيانات والاتصال بالإنترنت.');return}
+  ++authRevision;applyAuthSession(data?.session||null);
+  if(!admin){
+   const result=await sb.auth.signOut({scope:'local'});
+   if(result.error)console.warn('Non-admin sign out failed:',result.error.message);
+   msg('loginStatus','هذا الحساب غير مصرح له كمدير.');
+   return;
+  }
+  msg('loginStatus','تم الدخول بنجاح.');
+ }catch(err){
+  console.warn('Admin sign in failed:',err?.message||err);
+  msg('loginStatus','تعذر تسجيل الدخول. حاول مرة أخرى.');
+ }finally{setAuthAction('')}
 };
-$('logoutBtn').onclick=async()=>{await sb.auth.signOut();admin=false;await check()};
+$('logoutBtn').onclick=async()=>{
+ if(!admin||authAction||!sb)return;
+ setAuthAction('logout');msg('authStatus','جارٍ تسجيل الخروج...');
+ try{
+  const {error}=await sb.auth.signOut({scope:'local'});
+  if(error&&admin)throw error;
+  ++authRevision;applyAuthSession(null);
+  $('password').value='';
+  msg('authStatus','');msg('loginStatus','تم تسجيل الخروج بنجاح.');
+  $('adminModal').classList.remove('show');
+ }catch(err){
+  console.warn('Admin sign out failed:',err?.message||err);
+  if(!admin){
+   // A confirmed SIGNED_OUT event can arrive before a network error.
+   msg('authStatus','');msg('loginStatus','تم إنهاء جلسة الإدارة على هذا الجهاز.');
+   $('adminModal').classList.remove('show');
+  }else msg('authStatus','تعذر تسجيل الخروج. تحقق من الاتصال وحاول مرة ثانية.');
+ }finally{setAuthAction('')}
+};
 const editorFields={
  program:{note:'إدارة التطبيقات: أضف اسم التطبيق وحجمه ورابط تحميله وصورته ووصفه.',name:'اسم التطبيق',namePlaceholder:'مثال: اسم البرنامج',sizeLabel:'حجم التطبيق',sizePlaceholder:'مثال: 250 MB',urlLabel:'رابط تحميل التطبيق',descriptionLabel:'وصف التطبيق',descriptionPlaceholder:'اكتب وظيفة التطبيق وطريقة استخدامه...',showSize:true,showUrl:true,showVideo:false,showDuration:false,showExtra:false,showGameInfo:false},
  tutorial:{note:'إدارة الشروحات بالفيديو: أضف عنوان الدرس، رابط الفيديو، مدته، وصورة الغلاف، ثم اكتب ملخص الخطوات.',name:'عنوان الشرح',namePlaceholder:'مثال: شرح تثبيت البرنامج',sizeLabel:'—',sizePlaceholder:'',urlLabel:'—',descriptionLabel:'تفاصيل الشرح',descriptionPlaceholder:'اكتب خطوات الشرح أو ملخصه هنا...',showSize:false,showUrl:false,showVideo:true,showDuration:true,showExtra:true,showGameInfo:false},
@@ -795,7 +878,8 @@ function resetEditor(){
 }
 $('cancelEdit').onclick=()=>{resetEditor();msg('publishStatus','تم إلغاء التعديل.');};
 $('publishBtn').onclick=async()=>{
- if(!admin)return;
+ if(!admin||authAction)return;
+ const sessionEpoch=adminSessionEpoch;
  const name=$('name').value.trim();
  if(!name){msg('publishStatus','اكتب الاسم أو العنوان أولاً.');$('name').focus();return}
  const hasDownload=['program','port','save_data'].includes(adminKind);
@@ -822,6 +906,7 @@ $('publishBtn').onclick=async()=>{
  try{
   const uploadedImage=await uploadImage($('imageFile').files[0],adminKind);
   const uploadedExtra=adminKind==='tutorial'?await uploadImage($('tutorialImageFile').files[0],'tutorial-extra'):null;
+  if(!admin||authAction||sessionEpoch!==adminSessionEpoch)return;
   const finalImage=uploadedImage||image;
   const finalExtra=uploadedExtra||extra;
   const payload={
@@ -836,12 +921,15 @@ $('publishBtn').onclick=async()=>{
   };
   msg('publishStatus',editingId?'جارٍ حفظ التعديلات...':'جارٍ النشر...');
   const result=editingId?await sb.from('yasir_items').update(payload).eq('id',editingId):await sb.from('yasir_items').insert(payload);
+  if(!admin||sessionEpoch!==adminSessionEpoch){if(!result.error)await load();return}
   if(result.error){msg('publishStatus','تعذر الحفظ: '+result.error.message);return}
   const wasEditing=!!editingId;resetEditor();msg('publishStatus',wasEditing?'تم تحديث العنصر بنجاح.':'تم نشر العنصر بنجاح.');await Promise.all([load(),loadAdminItems()]);
- }catch(err){msg('publishStatus',err?.message||'حدث خطأ غير متوقع. حاول مرة ثانية.');}
+ }catch(err){if(admin&&sessionEpoch===adminSessionEpoch)msg('publishStatus',err?.message||'حدث خطأ غير متوقع. حاول مرة ثانية.');}
  finally{$('publishBtn').disabled=false;}
 };
 $('adminList').onclick=async e=>{
+ if(!admin||authAction)return;
+ const sessionEpoch=adminSessionEpoch;
  const edit=e.target.closest('[data-edit]');
  if(edit&&admin){
   const x=items.find(i=>String(i.id)===String(edit.dataset.edit));if(!x)return;
@@ -852,6 +940,7 @@ $('adminList').onclick=async e=>{
  const b=e.target.closest('[data-del]');if(!b||!admin)return;
  if(!confirm('تريد تحذف هذا العنصر نهائياً؟'))return;
  const {error}=await sb.from('yasir_items').delete().eq('id',b.dataset.del);
+ if(!admin||sessionEpoch!==adminSessionEpoch){if(!error)await load();return}
  if(error){msg('publishStatus','تعذر الحذف: '+error.message);return}
  msg('publishStatus','تم حذف العنصر.');await Promise.all([load(),loadAdminItems()]);
 };
@@ -867,7 +956,7 @@ $('sendSupportBtn').onclick=async()=>{
  $('sendSupportBtn').disabled=true;msg('supportStatus','جارٍ إرسال طلبك...');
  try{
   const key=makeSupportKey();
-  const {data,error}=await sb.rpc('yasir_submit_support',{p_name:name,p_contact:contact,p_subject:subject,p_message:message,p_key:key});
+  const {data,error}=await publicSb.rpc('yasir_submit_support',{p_name:name,p_contact:contact,p_subject:subject,p_message:message,p_key:key});
   if(error)throw error;
   $('ticketId').value=data;$('ticketKey').value=key;
   msg('supportStatus','وصلتنا مشكلتك بنجاح. احتفظ ببيانات المتابعة الظاهرة بالأسفل.');
@@ -881,7 +970,7 @@ $('checkTicketBtn').onclick=async()=>{
  if(!/^\d+$/.test(id)||! /^[0-9a-f-]{36}$/i.test(key)){msg('ticketStatus','أدخل رقم الطلب ورمز المتابعة بشكل صحيح.');return}
  msg('ticketStatus','جارٍ البحث عن طلبك...');
  try{
-  const {data,error}=await sb.rpc('yasir_check_support',{p_id:Number(id),p_key:key});
+  const {data,error}=await publicSb.rpc('yasir_check_support',{p_id:Number(id),p_key:key});
   if(error)throw error;
   const row=Array.isArray(data)?data[0]:data;
   if(!row){msg('ticketStatus','ما لقينا طلب بهذه البيانات. تأكد من الرقم والرمز.');return}
@@ -889,9 +978,11 @@ $('checkTicketBtn').onclick=async()=>{
  }catch(err){msg('ticketStatus','تعذر جلب حالة الطلب. تأكد من تشغيل أوامر إعداد قاعدة البيانات. '+(err?.message||''))}
 };
 async function loadSupportInbox(){
- if(!admin)return;
+ if(!admin||authAction==='logout')return;
+ const request=++supportRequest;
  $('supportAdminList').innerHTML='<div class="empty">جارٍ تحميل الرسائل...</div>';
  const {data,error}=await sb.from('yasir_support_messages').select('*').order('created_at',{ascending:false});
+ if(!admin||request!==supportRequest)return;
  if(error){$('supportAdminList').innerHTML=`<div class="empty">تعذر تحميل الرسائل: ${esc(error.message)}. تأكد من تشغيل SQL.</div>`;return}
  $('supportAdminList').innerHTML=data?.length?data.map(t=>`<article class="support-ticket"><div class="admin-entry-head"><strong>${esc(t.subject)}</strong><small>${t.status==='replied'?'تم الرد':'جديد'} · ${esc(new Date(t.created_at).toLocaleString('ar-IQ'))}</small></div><small>الطلب #${esc(t.id)} · الاسم: ${esc(t.name)} · التواصل: ${esc(t.contact||'غير مذكور')}</small><p>${esc(t.message)}</p><label>رد الإدارة</label><textarea class="field" rows="3" id="reply-${esc(t.id)}" maxlength="2500">${esc(t.reply||'')}</textarea><div class="support-ticket-actions"><button class="cta" data-reply="${esc(t.id)}">حفظ الرد</button><button class="cta secondary" data-delete-reply="${esc(t.id)}" type="button">حذف الرد</button><button class="cta secondary" data-delete-ticket="${esc(t.id)}" type="button">🗑 حذف الطلب</button></div></article>`).join(''):'<div class="empty">ماكو رسائل دعم حالياً.</div>';
 }
@@ -903,12 +994,15 @@ $('supportInboxTab').onclick=()=>{
 };
 $('refreshSupportBtn').onclick=loadSupportInbox;
 $('supportAdminList').onclick=async e=>{
+ if(!admin||authAction)return;
+ const sessionEpoch=adminSessionEpoch;
  const ticketDeleteBtn=e.target.closest('[data-delete-ticket]');
  if(ticketDeleteBtn&&admin){
   const id=ticketDeleteBtn.dataset.deleteTicket;
   if(!confirm('متأكد تريد حذف طلب الدعم بالكامل؟ سيتم حذف الرسالة والرد نهائياً ولن يستطيع صاحب الطلب متابعة هذا الطلب.'))return;
   ticketDeleteBtn.disabled=true;ticketDeleteBtn.textContent='جارٍ حذف الطلب...';
   const {error}=await sb.from('yasir_support_messages').delete().eq('id',id);
+  if(!admin||sessionEpoch!==adminSessionEpoch)return;
   if(error){alert('تعذر حذف الطلب: '+error.message+' — تأكد من تشغيل تحديث صلاحيات الحذف في SQL.');ticketDeleteBtn.disabled=false;ticketDeleteBtn.textContent='🗑 حذف الطلب';return}
   await loadSupportInbox();return;
  }
@@ -918,6 +1012,7 @@ $('supportAdminList').onclick=async e=>{
   if(!confirm('متأكد تريد حذف رد الإدارة عن هذا الطلب؟'))return;
   deleteBtn.disabled=true;deleteBtn.textContent='جارٍ الحذف...';
   const {error}=await sb.from('yasir_support_messages').update({reply:null,status:'new',replied_at:null}).eq('id',id);
+  if(!admin||sessionEpoch!==adminSessionEpoch)return;
   if(error){alert('تعذر حذف الرد: '+error.message);deleteBtn.disabled=false;deleteBtn.textContent='حذف الرد';return}
   await loadSupportInbox();return;
  }
@@ -925,14 +1020,20 @@ $('supportAdminList').onclick=async e=>{
  const id=b.dataset.reply,reply=$('reply-'+id).value.trim();
  b.disabled=true;b.textContent='جارٍ الحفظ...';
  const {error}=await sb.from('yasir_support_messages').update({reply:reply||null,status:reply?'replied':'new',replied_at:reply?new Date().toISOString():null}).eq('id',id);
+  if(!admin||sessionEpoch!==adminSessionEpoch)return;
  if(error){alert('تعذر حفظ الرد: '+error.message);b.disabled=false;b.textContent='حفظ الرد';return}
  b.textContent='تم الحفظ';await loadSupportInbox();
 };
 // العودة إلى محرر المنشورات عند اختيار أي قسم إداري
 const originalSelectAdminKind=selectAdminKind;
-selectAdminKind=function(k){$('contentAdminEditor').style.display='block';$('supportInbox').classList.remove('show');document.querySelectorAll('.admin-tab').forEach(b=>{if(b.dataset.adminKind)b.classList.toggle('active',b.dataset.adminKind===k)});originalSelectAdminKind(k)};
-selectAdminKind('program');choose('program').then(()=>{if(location.hash.startsWith('#item-'))showDetail(decodeURIComponent(location.hash.slice(6)))});check();
-sb?.auth.onAuthStateChange(()=>{check()});
+selectAdminKind=function(k){$('contentAdminEditor').style.display='block';$('supportInbox').classList.remove('show');$('supportInboxTab').classList.remove('active');document.querySelectorAll('.admin-tab').forEach(b=>{if(b.dataset.adminKind)b.classList.toggle('active',b.dataset.adminKind===k)});originalSelectAdminKind(k)};
+selectAdminKind('program');
+choose('program').then(()=>{if(location.hash.startsWith('#item-'))showDetail(decodeURIComponent(location.hash.slice(6)))});
+sb?.auth.onAuthStateChange((_event,session)=>{
+ ++authRevision;
+ applyAuthSession(session);
+});
+check();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('adminModal').classList.remove('show')});
 </script>
 
